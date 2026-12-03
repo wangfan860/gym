@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gym Plan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Fan’s Gym Plan</title>
+<style>
+:root{color-scheme:light dark;
+ --bg:#f4f6f9;--card:#fff;--ink:#16202b;--muted:#5b6673;--line:#dfe4ea;--soft:#eef2f7;--accent:#1d4ed8;--accent-ink:#fff;--good:#0f7b3f;--warn:#9a3412;--warnbg:#fff4ec;--hint:#9aa3ad;
+ --fig:#1d4ed8;--fig2:#9db7f0;--eq:#6b7280;--eqfill:#dde1e6;--pad:#59626f;--plate:#4b5563;--bar:#8f98a3;--dbh:#3d4654;--kb:#d9541e;--cable:#6b7280;--rope:#9a7440;--grip:#111827;--ball:#a9cdee;--step:#3b5bdb;--riser:#aab6f5;--mat:#d6cbfb;--floor:#c7ced8;--arrow:#e11d48;--chartline:#1d4ed8;--chartbar:#93b4f5;--goal:#0f7b3f}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#101317;--card:#1a1f26;--ink:#e9edf2;--muted:#a3adb9;--line:#2c333d;--soft:#232a33;--accent:#7aa7ff;--accent-ink:#0b1220;--good:#4ade80;--warn:#fdba74;--warnbg:#3a2414;--hint:#6b7685;
+ --fig:#8fb4ff;--fig2:#4a6597;--eq:#9aa3ae;--eqfill:#2f3742;--pad:#7b8594;--plate:#a7b0bb;--bar:#c9ced4;--dbh:#c9ced4;--kb:#f08a4b;--cable:#9aa3ae;--rope:#d4b27a;--grip:#e8ebef;--ball:#4f7fae;--step:#5b7cfa;--riser:#3b4a8a;--mat:#5b4b8a;--floor:#3a424d;--arrow:#ff5c7a;--chartline:#8fb4ff;--chartbar:#3d5a99;--goal:#4ade80}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px calc(40px + env(safe-area-inset-bottom))}
+header.top{padding:16px 2px 6px}
+h1{font-size:24px;margin:0 0 4px}
+.store{font-size:14px;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 10px;margin:8px 0}
+.store.bad{color:var(--warn);background:var(--warnbg);font-weight:600}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px;margin:10px 0;font-size:15px}
+.banner button{margin:8px 8px 0 0}
+details.box{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details.box>summary{min-height:48px;padding:12px 14px;cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary::after{content:"＋";color:var(--muted)}
+details.box[open]>summary::after{content:"－"}
+details.box .inner{padding:0 14px 14px;font-size:15px}
+details.box ol{margin:4px 0 10px;padding-left:22px}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
+nav.tabs button{min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 16px/1 inherit;font-family:inherit;padding:0 2px;position:relative}
+nav.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.tabs button .dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--good)}
+.panel{display:none}.panel.on{display:block}
+.dayhead{padding:14px 2px 4px}
+.dayhead h2{margin:0;font-size:22px}
+.dayhead .focus{color:var(--muted);margin:2px 0 8px}
+.first{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:16px}
+.first b{color:var(--accent)}
+.restnote{font-size:14px;color:var(--muted);margin:8px 2px 0}
+.block{margin-top:22px}
+.block>h3{font-size:18px;margin:0 2px 2px}
+.block>.how{font-size:14px;color:var(--muted);margin:0 2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card .tag{display:inline-block;font:700 13px/1 inherit;font-family:inherit;background:var(--soft);color:var(--accent);border-radius:6px;padding:5px 7px;margin-right:6px;vertical-align:2px}
+.card h4{font-size:19px;margin:0;display:inline}
+.card .zh{color:var(--muted);font-size:14px;margin-left:4px}
+.card .sr{font-size:22px;font-weight:700;margin:4px 0 8px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sg div{background:var(--soft);border-radius:10px;padding:7px 9px;font-size:14px;line-height:1.3}
+.sg b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.sg span{font-weight:700;font-size:15px}
+.sg small{display:block;color:var(--muted)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pics figure{margin:0;background:var(--soft);border-radius:10px;overflow:hidden}
+.pics svg{display:block;width:100%;height:auto}
+.pics figcaption{font-size:13px;text-align:center;padding:2px 4px 6px;color:var(--ink)}
+.pics figcaption b{color:var(--muted);font-weight:600}
+.uses{font-size:14px;margin:10px 0 4px}.uses b{color:var(--muted)}
+.cues{margin:4px 0 8px;padding-left:20px;font-size:15px}.cues li{margin:2px 0}
+.log{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.log .lt{font-size:14px;color:var(--muted);margin-bottom:8px}
+.log .lt b{color:var(--ink)}
+.fld{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.fld input{display:block;width:100%;margin-top:3px;min-height:48px;font:600 20px/1 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fld select{display:block;width:100%;margin-top:3px;min-height:48px;font:600 19px/1.2 inherit;font-family:inherit;color:var(--ink);background-color:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 28px 8px 10px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.fld select.empty{color:var(--hint);font-weight:500;font-size:16px}.fld select option{color:var(--ink);background:var(--card)}.fld select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.fld input::placeholder{color:var(--hint);font-weight:500}
+.fld input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.fld.note input{font-size:16px;font-weight:400}
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:600 15px/1 inherit;font-family:inherit;padding:0 14px}
+.btn.fill{background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45}
+.saved{font-size:14px;font-weight:700;color:var(--good);opacity:0;transition:opacity .2s}
+.saved.show{opacity:1}
+.err{font-size:14px;color:var(--warn);font-weight:600}
+details.hist{margin-top:10px}
+details.hist>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:15px;font-weight:600;color:var(--accent)}
+.hrow{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-size:14px}
+.hrow .x{min-height:40px;min-width:40px;border:none;background:var(--soft);color:var(--muted);border-radius:8px;font-size:15px}
+.chart{margin-top:8px}
+.chart svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.tapinfo{font-size:14px;min-height:20px;margin-top:4px;color:var(--ink)}
+.tapinfo.empty{color:var(--muted)}
+.bw .bwrow{display:flex;gap:8px;align-items:flex-end}
+.bw .bwrow .fld{flex:1}
+.rules{margin-top:22px}
+.rules h3{margin:0 2px 6px}
+.rules ul{padding-left:20px;margin:0;font-size:15px}.rules li{margin:5px 0}
+.stats h2{margin:14px 2px 2px;font-size:22px}
+.stats .card h4{display:block}
+textarea{width:100%;min-height:110px;font:13px/1.3 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+/* drawing classes */
+.f1{stroke:var(--fig);fill:none;stroke-linecap:round;stroke-linejoin:round}.f2{stroke:var(--fig2);fill:none;stroke-linecap:round;stroke-linejoin:round}.hd{fill:var(--fig)}
+.eq,.lever{stroke:var(--eq);stroke-width:4;fill:none;stroke-linecap:round}.eqf{fill:var(--eqfill);stroke:var(--eq);stroke-width:1.5}.eqt{stroke:var(--eq);stroke-width:1;fill:none}
+.pad{fill:var(--pad)}.padl{stroke:var(--pad);stroke-width:10;stroke-linecap:round}.plate{fill:var(--plate);stroke:var(--eq);stroke-width:1}.hub{fill:var(--eq)}.bar{stroke:var(--bar);stroke-width:3.5;stroke-linecap:round}
+.dbh{fill:var(--dbh)}.kbh{stroke:var(--kb);stroke-width:3.5;fill:none}.kbb{fill:var(--kb)}.pul{fill:var(--eqfill);stroke:var(--eq);stroke-width:2}
+.cab{stroke:var(--cable);stroke-width:1.5}.rope{stroke:var(--rope);stroke-width:3;stroke-linecap:round}.grip{fill:var(--grip);stroke:var(--grip);stroke-width:3;stroke-linecap:round}
+.ball{fill:var(--ball)}.step{fill:var(--step)}.riser{fill:var(--riser)}.mat{fill:var(--mat)}.flr{stroke:var(--floor);stroke-width:2}
+.arr{stroke:var(--arrow);stroke-width:3;fill:none;stroke-linecap:round}.arrh{fill:var(--arrow)}
+/* chart classes */
+.cg{stroke:var(--line);stroke-width:1}.ct{fill:var(--muted);font:11px -apple-system,sans-serif}.cl{stroke:var(--chartline);stroke-width:2.5;fill:none;stroke-linejoin:round}
+.cp{fill:var(--chartline)}.cb{fill:var(--chartbar)}.cgoal{stroke:var(--goal);stroke-width:1.5;stroke-dasharray:5 4}.cgt{fill:var(--goal);font:600 11px -apple-system,sans-serif}
+.csel{fill:var(--accent);opacity:.12}.chit{fill:transparent;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Fan’s Gym Plan</h1>
+  <div id="store" class="store">Checking where your log is saved…</div>
+  <div id="loaderr"></div>
+  <details class="box" id="syncBox"><summary>Permanent save (GitHub)</summary><div class="inner" id="syncForm">
+    <p>Connect once on each phone/computer. After that, every entry is also saved to <b>log.json</b> in your <b>private</b> GitHub repo, so it survives a cleared browser or a new phone, and all your devices share one log.</p>
+    <label class="fld note">GitHub username<input id="ghOwner" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="fld note" style="margin-top:8px">Private repo name<input id="ghRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gym-log"></label>
+    <label class="fld note" style="margin-top:8px">Access token<input id="ghToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <div class="row2"><button class="btn fill" id="ghConnect">Connect</button><button class="btn" id="ghSyncNow">Sync now</button><button class="btn" id="ghDisconnect">Disconnect</button></div>
+    <div id="syncMsg" class="tapinfo"></div>
+    <p style="color:var(--muted)">The token is kept only on this device. Make it a fine-grained token that can only touch the gym-log repo (Contents: Read and write).</p>
+  </div></details>
+  <details class="box"><summary>Add this page to your home screen</summary><div class="inner">
+    <p><b>iPhone (Safari)</b></p>
+    <ol><li>Open this page’s web address in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>From now on, always open it from that icon — the log is stored with the icon.</li></ol>
+    <p><b>Android (Chrome)</b></p>
+    <ol><li>Open this page’s web address in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu (top right).</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then <b>Add</b>.</li><li>Open it from the new icon.</li></ol>
+    <p>This only works when the page is opened from a web address. The copy inside the Claude desktop app can’t be added to a phone.</p>
+  </div></details>
+  <details class="box"><summary>Backup / move my log to another device</summary><div class="inner">
+    <p>Extra safety copy (not needed if GitHub save is connected). To move or back it up by hand: tap <b>Copy my log</b>, paste it into a note or email to yourself, then on the other device paste it below and tap <b>Import</b>. Entries are merged (newest wins); nothing is deleted.</p>
+    <div class="row2"><button class="btn" id="exportBtn">Copy my log</button><span id="exportMsg" class="saved"></span></div>
+    <textarea id="importTxt" placeholder="Paste a copied log here" aria-label="Paste a copied log"></textarea>
+    <div class="row2"><button class="btn fill" id="importBtn">Import</button><span id="importMsg" class="err"></span></div>
+  </div></details>
+</header>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<main id="panels"></main>
+<div id="bwHome" hidden></div>
+</div>
+<script>
+// ===== Exercise drawings: simple consistent stick figure + recognisable equipment =====
+// Panel: viewBox 0 0 170 140, floor at y=132. Figure built from joints; limbs solved with 2-bone IK.
+const DRAW = (() => {
+  const L = { T: 36, UA: 20, FA: 19, TH: 28, SH: 28, FT: 9, NK: 5, HR: 7.5 };
+  const r1 = n => Math.round(n * 10) / 10;
+  const P = p => r1(p[0]) + ' ' + r1(p[1]);
+  const deg = a => a * Math.PI / 180;
+  function ik(a, b, l1, l2, bend) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+    if (d >= l1 + l2 - 0.01) return [a[0] + dx / d * l1, a[1] + dy / d * l1];
+    const ang = Math.atan2(dy, dx);
+    const c = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d);
+    const off = Math.acos(Math.max(-1, Math.min(1, c)));
+    const t = ang + bend * off;
+    return [a[0] + Math.cos(t) * l1, a[1] + Math.sin(t) * l1];
+  }
+  const line = (pts, cls, w) => `<polyline class="${cls}" stroke-width="${w}" points="${pts.map(P).join(' ')}"/>`;
+  // ---- figure from spec ----
+  function fig(s) {
+    const hip = s.hip, sh = s.sh;
+    const tdir = Math.atan2(sh[1] - (s.mid || hip)[1], sh[0] - (s.mid || hip)[0]) + deg(s.tilt || 0);
+    const head = s.head || [sh[0] + Math.cos(tdir) * (L.NK + L.HR), sh[1] + Math.sin(tdir) * (L.NK + L.HR)];
+    const arm = a => { const el = a.el || ik(sh, a.hand, L.UA, L.FA, a.bend || 1); return [sh, el, a.hand]; };
+    const leg = g => {
+      const kn = g.kn || ik(hip, g.an, L.TH, L.SH, g.bend || -1);
+      const fa = deg(g.fa == null ? 0 : g.fa);
+      return [hip, kn, g.an, [g.an[0] + Math.cos(fa) * L.FT, g.an[1] + Math.sin(fa) * L.FT]];
+    };
+    let o = '';
+    if (s.arm2) o += line(arm(s.arm2), 'f2', 6);
+    if (s.leg2) o += line(leg(s.leg2), 'f2', 6.5);
+    o += line(s.mid ? [hip, s.mid, sh] : [hip, sh], 'f1', 9.5);
+    o += line([sh, [sh[0] + (head[0] - sh[0]) * 0.45, sh[1] + (head[1] - sh[1]) * 0.45]], 'f1', 5);
+    o += `<circle class="hd" cx="${r1(head[0])}" cy="${r1(head[1])}" r="${L.HR}"/>`;
+    if (s.leg) o += line(leg(s.leg), 'f1', 6.5);
+    if (s.arm) o += line(arm(s.arm), 'f1', 6);
+    return o;
+  }
+  // ---- equipment ----
+  const E = {
+    floor: () => `<line class="flr" x1="0" y1="132" x2="170" y2="132"/>`,
+    mat: (x1, x2) => `<rect class="mat" x="${x1}" y="129" width="${x2 - x1}" height="3.5" rx="1.5"/>`,
+    bench: (x1, x2, top) => `<line class="eq" x1="${x1 + 8}" y1="${top + 6}" x2="${x1 + 8}" y2="132"/><line class="eq" x1="${x2 - 8}" y1="${top + 6}" x2="${x2 - 8}" y2="132"/><line class="eq" x1="${x1 + 2}" y1="131" x2="${x1 + 14}" y2="131"/><line class="eq" x1="${x2 - 14}" y1="131" x2="${x2 - 2}" y2="131"/><rect class="pad" x="${x1}" y="${top}" width="${x2 - x1}" height="7" rx="3"/>`,
+    barbell: (x, y, r = 12) => `<circle class="plate" opacity=".55" cx="${x + 9}" cy="${y - 7}" r="${r}"/><line class="bar" x1="${x - 10}" y1="${y + 8}" x2="${x + 19}" y2="${y - 15}"/><circle class="plate" cx="${x}" cy="${y}" r="${r}"/><circle class="hub" cx="${x}" cy="${y}" r="2.6"/>`,
+    db: (x, y, ang = 0) => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${ang})"><line class="bar" x1="-8" y1="0" x2="8" y2="0"/><rect class="dbh" x="-13" y="-5.5" width="6" height="11" rx="1"/><rect class="dbh" x="7" y="-5.5" width="6" height="11" rx="1"/></g>`,
+    kb: (cx, cy) => `<path class="kbh" d="M${cx - 5} ${cy - 5} C${cx - 7} ${cy - 18} ${cx + 7} ${cy - 18} ${cx + 5} ${cy - 5}"/><circle class="kbb" cx="${cx}" cy="${cy}" r="8.5"/>`,
+    tower: (x, py, side) => { // side: 'L' pulley on left face, 'R' on right face
+      const px = side === 'L' ? x - 3 : x + 13;
+      return `<rect class="eqf" x="${x}" y="4" width="10" height="128" rx="2"/><line class="eq" x1="${x - 6}" y1="132" x2="${x + 16}" y2="132"/><circle class="pul" cx="${px}" cy="${py}" r="4.5"/>`;
+    },
+    cable: (a, b) => `<line class="cab" x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}"/>`,
+    rope: (k, h) => `<line class="rope" x1="${r1(k[0])}" y1="${r1(k[1])}" x2="${r1(h[0])}" y2="${r1(h[1])}"/><circle class="hub" cx="${r1(h[0])}" cy="${r1(h[1])}" r="2.4"/>`,
+    dh: (x, y) => `<rect class="grip" x="${r1(x - 4)}" y="${r1(y - 2.5)}" width="8" height="5" rx="2"/>`,
+    stack: (x, y, w, h) => { let s = `<rect class="eqf" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`; for (let i = 1; i < 7; i++) s += `<line class="eqt" x1="${x + 3}" y1="${y + h * 0.45 + i * h * 0.075}" x2="${x + w - 3}" y2="${y + h * 0.45 + i * h * 0.075}"/>`; return s + `<line class="eqt" x1="${x + w / 2}" y1="${y + 6}" x2="${x + w / 2}" y2="${y + h * 0.45}"/>`; },
+    padR: (x, y, w, h, rx = 3) => `<rect class="pad" x="${r1(x)}" y="${r1(y)}" width="${w}" height="${h}" rx="${rx}"/>`,
+    roll: (x, y, r = 6) => `<circle class="pad" cx="${r1(x)}" cy="${r1(y)}" r="${r}"/>`,
+    ln: (a, b, cls = 'eq') => `<line class="${cls}" x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}"/>`,
+    path: (d, cls = 'eq') => `<path class="${cls}" d="${d}"/>`,
+    ball: (x, y, r) => `<circle class="ball" cx="${x}" cy="${y}" r="${r}"/><path class="eqt" d="M${x - r * 0.7} ${y - r * 0.2} Q${x} ${y + r * 0.35} ${x + r * 0.7} ${y - r * 0.2}"/>`,
+    step: (x1, x2, top) => `<rect class="step" x="${x1}" y="${top}" width="${x2 - x1}" height="6" rx="2"/><rect class="riser" x="${x1 + 2}" y="${top + 6}" width="12" height="${132 - top - 6}"/><rect class="riser" x="${x2 - 14}" y="${top + 6}" width="12" height="${132 - top - 6}"/>`,
+  };
+  function arrow(a) { // [x0,y0,cx,cy,x1,y1]
+    const [x0, y0, cx, cy, x1, y1] = a;
+    const ang = Math.atan2(y1 - cy, x1 - cx), h = 7;
+    const p1 = [x1 - Math.cos(ang - 0.45) * h, y1 - Math.sin(ang - 0.45) * h];
+    const p2 = [x1 - Math.cos(ang + 0.45) * h, y1 - Math.sin(ang + 0.45) * h];
+    return `<path class="arr" d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}"/><polygon class="arrh" points="${x1},${y1} ${P(p1)} ${P(p2)}"/>`;
+  }
+  // front/top-view manual figure: torso polygon or lines, head, limbs
+  function man(m) {
+    let o = '';
+    (m.far || []).forEach(l => o += line(l, 'f2', m.w || 6.5));
+    if (m.torsoPoly) o += `<polygon class="hd" points="${m.torsoPoly.map(P).join(' ')}"/>`;
+    if (m.torso) o += line(m.torso, 'f1', m.tw || 9.5);
+    o += `<circle class="hd" cx="${m.head[0]}" cy="${m.head[1]}" r="${m.hr || L.HR}"/>`;
+    (m.near || []).forEach(l => o += line(l, 'f1', m.w || 6.5));
+    return o;
+  }
+
+  // ===== the exercises: each returns [startSVGinner, endSVGinner]; arrow drawn on start panel =====
+  const X = {};
+  X.hip_thrust = () => {
+    const b = E.floor() + E.bench(4, 52, 90);
+    const s = fig({ sh: [50, 86], hip: [80, 112], tilt: 30, leg: { an: [120, 128], bend: -1 }, leg2: { an: [114, 128], bend: -1 }, arm: { hand: [80, 104], bend: -1 } }) + E.barbell(80, 101) + arrow([104, 112, 110, 96, 104, 80]);
+    const e = fig({ sh: [50, 86], hip: [88, 86], tilt: 20, leg: { an: [120, 128], bend: -1 }, leg2: { an: [114, 128], bend: -1 }, arm: { hand: [86, 78], bend: -1 } }) + E.barbell(88, 75);
+    return [b + s, b + e];
+  };
+  X.db_rdl = () => {
+    const b = E.floor();
+    const s = fig({ hip: [82, 73], sh: [82, 37], leg: { an: [84, 128], bend: -1 }, leg2: { an: [80, 128], bend: -1 }, arm: { hand: [85, 74], bend: 1 }, arm2: { hand: [81, 74], bend: 1 } }) + E.db(85, 75) + arrow([74, 62, 64, 58, 54, 66]);
+    const e = fig({ hip: [62, 78], sh: [92.5, 58.9], leg: { an: [84, 128], bend: -1 }, leg2: { an: [80, 128], bend: -1 }, arm: { hand: [93, 96], bend: 1 }, arm2: { hand: [89, 96], bend: 1 } }) + E.db(93, 97);
+    return [b + s, b + e];
+  };
+  X.leg_curl = () => {
+    const base = E.floor() + E.stack(128, 24, 22, 108) + E.ln([58, 104], [58, 132]) + E.ln([30, 132], [118, 132]) +
+      `<line class="padl" x1="31" y1="92" x2="22" y2="44"/>` + E.padR(30, 94, 50, 8) + E.ln([78, 86], [92, 66]) + E.ln([92, 66], [128, 52]);
+    const thighPad = E.padR(64, 74, 18, 7);
+    const s = fig({ hip: [48, 88], sh: [39.3, 53], leg: { kn: [76, 88], an: [103.7, 91.9], fa: -80 }, arm: { hand: [54, 90], bend: 1 } }) + E.ln([78, 88], [102.7, 98.8], 'lever') + E.roll(102.7, 98.8) + thighPad + arrow([114, 104, 104, 126, 78, 122]);
+    const e = fig({ hip: [48, 88], sh: [39.3, 53], leg: { kn: [76, 88], an: [65.5, 114], fa: 20 }, arm: { hand: [54, 90], bend: 1 } }) + E.ln([78, 88], [59, 111.4], 'lever') + E.roll(59, 111.4) + thighPad;
+    return [base + s, base + e];
+  };
+  X.cable_pulldown_1arm = () => {
+    const b = E.floor() + E.tower(146, 12, 'L') + E.mat(30, 110);
+    const legs = { leg: { kn: [96, 98], an: [96, 127], fa: 0 }, leg2: { kn: [66, 127], an: [40, 127], fa: 90 } };
+    const s = fig({ hip: [68, 98], sh: [70.5, 62], ...legs, arm: { hand: [86, 28], bend: 1 }, arm2: { hand: [92, 94], bend: 1 } }) + E.cable([143, 12], [86, 28]) + E.dh(86, 28) + arrow([100, 30, 104, 50, 92, 64]);
+    const e = fig({ hip: [68, 98], sh: [70.5, 62], ...legs, arm: { el: [64, 80], hand: [78, 66] }, arm2: { hand: [92, 94], bend: 1 } }) + E.cable([143, 12], [78, 66]) + E.dh(78, 66);
+    return [b + s, b + e];
+  };
+  X.pallof = () => {
+    const tw = `<g opacity=".55">${E.tower(14, 56, 'R')}</g>`;
+    const b = E.floor() + tw;
+    const legs = { leg: { an: [82, 128], bend: -1 }, leg2: { an: [76, 128], bend: -1 } };
+    const s = E.cable([31, 56], [96, 58]) + fig({ hip: [80, 72], sh: [80, 36], ...legs, arm: { hand: [96, 58], bend: 1 }, arm2: { hand: [95, 58], bend: 1 } }) + E.dh(96, 58) + arrow([98, 46, 110, 40, 124, 44]);
+    const e = E.cable([31, 56], [118, 52]) + fig({ hip: [80, 72], sh: [80, 36], ...legs, arm: { hand: [118, 52], bend: 1 }, arm2: { hand: [117, 52], bend: 1 } }) + E.dh(118, 52);
+    return [b + s, b + e];
+  };
+  X.dead_bug = () => {
+    const b = E.floor() + E.mat(6, 164);
+    const s = fig({ sh: [44, 122], hip: [82, 122], arm: { hand: [46, 84], bend: 1 }, arm2: { hand: [49, 84], bend: 1 }, leg: { kn: [82, 94], an: [110, 94], fa: -90 }, leg2: { kn: [85, 94], an: [113, 94], fa: -90 } }) + arrow([38, 80, 14, 82, 10, 104]) + arrow([118, 98, 136, 100, 142, 112]);
+    const e = fig({ sh: [44, 122], hip: [82, 122], arm: { hand: [10, 114], bend: 1 }, arm2: { hand: [49, 84], bend: 1 }, leg: { kn: [82, 94], an: [110, 94], fa: -90 }, leg2: { an: [137, 115], fa: -60 } });
+    return [b + s, b + e];
+  };
+  X.assisted_pullup = () => {
+    const frame = E.floor() + E.stack(128, 30, 20, 102) + E.ln([116, 6], [116, 132]) + E.ln([116, 16], [88, 16]) + E.ln([100, 132], [132, 132]);
+    const grip = `<circle class="grip" cx="94" cy="18" r="4"/>`;
+    const pad = (y) => E.ln([88, y + 6], [88, 132]) + E.padR(66, y, 34, 7) + E.ln([88, y + 6], [116, y + 6]);
+    const s = frame + pad(122) + fig({ hip: [85, 94], sh: [88, 58], tilt: -12, arm: { hand: [98, 21], bend: 1 }, leg: { kn: [94, 118], an: [68, 119], fa: 90 } }) + grip + arrow([56, 104, 50, 80, 58, 56]);
+    const e = frame + pad(89) + fig({ hip: [84, 61], sh: [86, 25], tilt: -12, arm: { el: [90, 41], hand: [98, 21] }, leg: { kn: [92, 85], an: [66, 86], fa: 90 } }) + grip;
+    return [s, e];
+  };
+  X.cable_kickback = () => {
+    const b = E.floor() + E.tower(146, 124, 'L');
+    const top = { hip: [86, 72], sh: [102.9, 40.2], arm: { hand: [140, 58], bend: 1 }, arm2: { hand: [139, 60], bend: 1 }, leg2: { an: [88, 128], bend: -1 } };
+    const cuff = p => `<rect class="grip" x="${p[0] - 4}" y="${p[1] - 4}" width="8" height="6" rx="2"/>`;
+    const s = E.cable([143, 124], [94, 122]) + fig({ ...top, leg: { an: [94, 122], bend: -1 } }) + cuff([94, 122]) + arrow([84, 128, 62, 130, 50, 114]);
+    const e = E.cable([143, 124], [52, 116]) + fig({ ...top, leg: { an: [52, 116], bend: 1 } }) + cuff([52, 116]);
+    return [b + s, b + e];
+  };
+  X.seated_row = () => {
+    const base = E.floor() + E.stack(134, 18, 20, 114) + E.ln([126, 12], [144, 12]) + E.ln([48, 100], [48, 132]) + E.ln([20, 132], [134, 132]) + E.padR(28, 94, 40, 7) +
+      E.ln([60, 84], [60, 100]) + E.padR(56, 46, 7, 38) + E.ln([82, 132], [86, 112]);
+    const legs = { leg: { kn: [74, 92], an: [84, 124], fa: -70 } };
+    const s = fig({ hip: [46, 90], sh: [48, 54], ...legs, arm: { hand: [86, 58], bend: 1 } }) + E.path('M126 12 Q100 18 86 58', 'lever') + `<line class="grip" x1="86" y1="52" x2="86" y2="64"/>` + arrow([98, 46, 82, 40, 68, 46]);
+    const e = fig({ hip: [46, 90], sh: [48, 54], ...legs, arm: { el: [38, 66], hand: [62, 60] } }) + E.path('M126 12 Q90 14 62 60', 'lever') + `<line class="grip" x1="62" y1="54" x2="62" y2="66"/>`;
+    return [base + s, base + e];
+  };
+  X.ball_curl = () => {
+    const b = E.floor() + E.mat(6, 120);
+    const s = E.ball(146, 118, 14) + fig({ sh: [40, 124], hip: [86, 110], arm: { hand: [72, 129], bend: -1 }, leg: { an: [140, 104], fa: -80 }, leg2: { an: [137, 106], fa: -80 } }) + arrow([152, 94, 134, 84, 116, 94]);
+    const e = E.ball(110, 118, 14) + fig({ sh: [40, 124], hip: [80, 100], arm: { hand: [72, 129], bend: -1 }, leg: { an: [104, 104], bend: -1, fa: -60 }, leg2: { an: [101, 106], bend: -1, fa: -60 } });
+    return [b + s, b + e];
+  };
+  X.rear_delt = () => { // seen from above
+    const pad = E.padR(66, 62, 38, 9);
+    const thighs = [[[76, 96], [74, 66]], [[94, 96], [96, 66]]];
+    const sh = [[62, 86], [108, 86]];
+    const lever = (h) => E.ln([85, 30], h, 'lever');
+    const post = `<circle class="pul" cx="85" cy="30" r="5"/>`;
+    const s = post + lever([72, 40]) + lever([98, 40]) + pad + man({ far: thighs, torso: sh, tw: 10, head: [85, 88], hr: 9, near: [[sh[0], [72, 42]], [sh[1], [98, 42]]] }) + E.dh(72, 40) + E.dh(98, 40) + arrow([62, 34, 30, 34, 18, 64]) + arrow([108, 34, 140, 34, 152, 64]);
+    const e = post + lever([22, 82]) + lever([148, 82]) + pad + man({ far: thighs, torso: sh, tw: 10, head: [85, 88], hr: 9, near: [[sh[0], [22, 82]], [sh[1], [148, 82]]] }) + E.dh(22, 82) + E.dh(148, 82);
+    return [s, e];
+  };
+  X.cable_crunch = () => {
+    const b = E.floor() + E.tower(146, 10, 'L') + E.mat(40, 120);
+    const legs = { leg: { kn: [92, 127], an: [66, 127], fa: 90 } };
+    const s = E.cable([143, 10], [100, 50]) + fig({ hip: [86, 98], sh: [91, 62.4], ...legs, arm: { el: [98, 74], hand: [100, 54] } }) + E.rope([100, 50], [99, 55]) + arrow([112, 46, 132, 58, 130, 84]);
+    const e = E.cable([143, 10], [120, 92]) + fig({ hip: [84, 100], mid: [100, 80], sh: [116, 86], tilt: 30, ...legs, arm: { el: [108, 104], hand: [120, 96] } }) + E.rope([120, 92], [119, 97]);
+    return [b + s, b + e];
+  };
+  X._unused_leg_press = () => {
+    const base = E.floor() + E.ln([30, 126], [150, 126]) + E.ln([60, 126], [60, 132]) + E.ln([140, 126], [140, 132]) +
+      `<line class="padl" x1="112" y1="116" x2="140" y2="70"/>` + E.padR(90, 116, 30, 7) + E.ln([105, 123], [105, 126]) + `<circle class="grip" cx="108" cy="113" r="3.5"/>`;
+    const plate = (x) => `<rect class="eqf" x="${x}" y="36" width="7" height="68" rx="2"/>` + E.ln([x + 4, 100], [x + 22, 126]);
+    const top = { hip: [102, 110], sh: [122, 79], arm: { hand: [108, 113], bend: 1 } };
+    const s = base + plate(67) + fig({ ...top, leg2: { kn: [102, 84], an: [76, 74], fa: -90 }, leg: { kn: [100, 80], an: [74, 70], fa: -90 } }) + arrow([66, 30, 56, 26, 44, 32]);
+    const e = base + plate(49) + fig({ ...top, leg2: { kn: [80, 93], an: [58, 78], fa: -90 }, leg: { kn: [79, 89], an: [56, 74], fa: -90 } });
+    return [s, e];
+  };
+  X.db_row = () => {
+    const b = E.floor() + E.bench(30, 140, 100);
+    const top = { hip: [74, 74], sh: [109.5, 67.8], leg2: { kn: [74, 99], an: [48, 99], fa: 90 }, arm2: { hand: [113, 99], bend: 1 }, leg: { an: [64, 128], bend: -1 } };
+    const s = fig({ ...top, arm: { hand: [108, 104], bend: 1 } }) + E.db(108, 106) + arrow([122, 106, 126, 88, 116, 76]);
+    const e = fig({ ...top, arm: { hand: [94, 80], bend: 1 } }) + E.db(94, 81, -15);
+    return [b + s, b + e];
+  };
+  X.step_up = () => {
+    const b = E.floor() + E.step(86, 142, 116);
+    const s = fig({ hip: [72, 74], sh: [75.8, 38.2], leg: { an: [100, 112], bend: -1 }, leg2: { an: [64, 128], bend: -1 }, arm: { hand: [78, 76], bend: 1 }, arm2: { hand: [74, 76], bend: 1 } }) + E.db(78, 77) + arrow([58, 72, 58, 46, 82, 42]);
+    const e = fig({ hip: [98, 58], sh: [101.8, 22.2], leg: { an: [100, 112], bend: -1 }, leg2: { an: [108, 112], bend: -1 }, arm: { hand: [103, 60], bend: 1 }, arm2: { hand: [99, 60], bend: 1 } }) + E.db(103, 61);
+    return [b + s, b + e];
+  };
+  X.side_plank = () => {
+    const b = E.floor() + E.mat(6, 164);
+    const mk = (hip, el, hd) => man({ head: [36.2, 92], torso: [hip, [48, 96]], far: [[hip, [134, 125], [140, 124]]], near: [[[48, 96], [46, 126], [26, 127]], [hip, [136, 127], [142, 126]], [[48, 96], el, hd]] });
+    return [b + mk([94, 124], [66, 100], [88, 116]) + arrow([108, 128, 114, 116, 108, 104]), b + mk([92, 111], [64, 88], [86, 104])];
+  };
+  X.cable_abduction = () => {
+    const b = E.floor() + E.tower(132, 124, 'L');
+    const body = { head: [80, 22], torsoPoly: [[68, 36], [92, 36], [88, 72], [72, 72]] };
+    const arms = [[[90, 39], [110, 46], [129, 52]], [[70, 39], [60, 54], [72, 68]]];
+    const standLeg = [[86, 70], [87, 100], [88, 127], [92, 129]];
+    const cuff = p => `<rect class="grip" x="${p[0] - 4}" y="${p[1] - 4}" width="8" height="6" rx="2"/>`;
+    const s = E.cable([129, 124], [80, 124]) + man({ ...body, near: [...arms, standLeg, [[74, 70], [77, 98], [80, 124], [76, 126]]] }) + cuff([80, 124]) + arrow([68, 128, 52, 128, 42, 114]);
+    const e = E.cable([129, 124], [48, 116]) + man({ ...body, near: [...arms, standLeg, [[74, 70], [61, 93], [48, 116], [44, 119]]] }) + cuff([48, 116]);
+    return [b + s, b + e];
+  };
+  X.reverse_crunch = () => {
+    const b = E.floor() + E.bench(8, 130, 100);
+    const s = fig({ sh: [40, 96], hip: [76, 96], arm: { hand: [14, 100], bend: 1 }, leg: { kn: [76, 68], an: [104, 68], fa: -20 }, leg2: { kn: [79, 68], an: [107, 68], fa: -20 } }) + arrow([112, 62, 106, 38, 84, 34]);
+    const e = fig({ sh: [40, 96], hip: [70, 86], arm: { hand: [14, 100], bend: 1 }, leg: { kn: [56, 62], an: [82, 50], fa: -30 }, leg2: { kn: [59, 62], an: [85, 50], fa: -30 } });
+    return [b + s, b + e];
+  };
+  X.chest_press = () => {
+    const base = E.floor() + E.stack(2, 20, 18, 112) + `<line class="padl" x1="32" y1="96" x2="25" y2="40"/>` + E.padR(28, 96, 38, 7) + E.ln([46, 103], [46, 132]) + E.ln([20, 132], [80, 132]) + E.ln([20, 8], [46, 8]);
+    const legs = { leg: { kn: [72, 96], an: [76, 128], fa: 0 } };
+    const s = base + fig({ hip: [44, 94], sh: [40.2, 58.2], ...legs, arm: { el: [28, 72], hand: [54, 63] } }) + E.path('M46 8 Q60 30 54 63', 'lever') + `<line class="grip" x1="54" y1="57" x2="54" y2="69"/>` + arrow([62, 50, 72, 46, 86, 50]);
+    const e = base + fig({ hip: [44, 94], sh: [40.2, 58.2], ...legs, arm: { hand: [78, 62], bend: 1 } }) + E.path('M46 8 Q80 26 78 62', 'lever') + `<line class="grip" x1="78" y1="56" x2="78" y2="68"/>`;
+    return [s, e];
+  };
+  X.face_pull = () => {
+    const b = E.floor() + E.tower(146, 30, 'L');
+    const legs = { leg: { an: [78, 128], bend: -1 }, leg2: { an: [68, 128], bend: -1 } };
+    const s = E.cable([143, 30], [120, 31]) + fig({ hip: [76, 72], sh: [74.1, 36], ...legs, arm2: { hand: [108, 33], bend: 1 }, arm: { hand: [110, 31], bend: 1 } }) + E.rope([120, 31], [110, 31]) + arrow([114, 22, 100, 12, 88, 14]);
+    const e = E.cable([143, 30], [100, 24]) + fig({ hip: [76, 72], sh: [74.1, 36], ...legs, arm2: { el: [60, 30], hand: [84, 24] }, arm: { el: [62, 28], hand: [86, 22] } }) + E.rope([100, 24], [86, 22]);
+    return [b + s, b + e];
+  };
+  X.pull_through = () => {
+    const b = E.floor() + E.tower(4, 124, 'R');
+    const s = E.cable([17, 124], [78, 92]) + fig({ hip: [60, 78], sh: [91.2, 60], tilt: 10, leg: { an: [84, 128], bend: -1 }, leg2: { an: [80, 128], bend: -1 }, arm: { hand: [78, 92], bend: 1 } }) + E.rope([74, 96], [78, 92]) + arrow([50, 68, 60, 56, 76, 62]);
+    const e = E.cable([17, 124], [83, 74]) + fig({ hip: [80, 72], sh: [80, 36], leg: { an: [84, 128], bend: -1 }, leg2: { an: [80, 128], bend: -1 }, arm: { hand: [83, 74], bend: 1 } }) + E.rope([80, 78], [83, 74]);
+    return [b + s, b + e];
+  };
+  X.pushdown = () => {
+    const b = E.floor() + E.tower(146, 8, 'L');
+    const legs = { leg: { an: [82, 128], bend: -1 }, leg2: { an: [76, 128], bend: -1 } };
+    const s = E.cable([143, 8], [97, 37]) + fig({ hip: [80, 72], sh: [76.2, 36.2], ...legs, arm: { el: [80, 56], hand: [92.2, 41.4] } }) + E.rope([97, 37], [92.2, 41.4]) + arrow([104, 44, 108, 62, 94, 76]);
+    const e = E.cable([143, 8], [87, 70]) + fig({ hip: [80, 72], sh: [76.2, 36.2], ...legs, arm: { el: [80, 56], hand: [84, 75] } }) + E.rope([87, 70], [84, 75]);
+    return [b + s, b + e];
+  };
+  X.goblet_squat = () => {
+    const b = E.floor() + E.bench(20, 70, 98);
+    const s = fig({ hip: [88, 72], sh: [89, 36], leg: { an: [92, 128], bend: -1 }, leg2: { an: [88, 128], bend: -1 }, arm: { el: [97, 56], hand: [101, 44] } }) + E.kb(102, 56) + arrow([74, 70, 60, 80, 64, 94]);
+    const e = fig({ hip: [62, 94], sh: [78.9, 62.2], leg: { an: [92, 128], bend: -1 }, leg2: { an: [88, 128], bend: -1 }, arm: { el: [88, 80], hand: [92, 68] } }) + E.kb(93, 80);
+    return [b + s, b + e];
+  };
+
+  function svg(inner) { return `<svg viewBox="0 0 170 140" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`; }
+  function panels(id) { return X[id] ? X[id]().map(svg) : null; }
+  return { panels, ids: Object.keys(X) };
+})();
+if (typeof module !== 'undefined') module.exports = DRAW;
+
+// ===== Fan's plan data (weights in lb) =====
+const EX = {
+  hip_thrust: { name: 'Barbell hip thrust', zh: '杠铃臀推', w: 'lb', start: 65, goal: 135,
+    startTxt: 'bar + one 10 lb plate each side',
+    uses: 'Olympic barbell + plates from the power rack, flat bench, a folded mat or towel under the bar',
+    cues: ['Shoulder blades on the bench edge, feet flat, shins vertical at the top', 'Chin tucked, ribs down', 'Push through your heels and squeeze your glutes for 1 s at the top', 'Do not arch your low back to get higher'],
+    caps: ['Back on bench, hips low', 'Hips up, squeeze 1 s'] },
+  db_rdl: { name: 'Dumbbell Romanian deadlift', zh: '哑铃罗马尼亚硬拉', w: 'db2', start: 40, goal: 70,
+    uses: 'A pair of rubber dumbbells from the big rack',
+    cues: ['Soft knees; they barely move', 'Push your hips back as if closing a car door with your bum', 'Dumbbells slide down your thighs, back stays flat', 'Stop at mid-shin or when hamstrings stretch; stand up by squeezing glutes'],
+    caps: ['Stand tall, soft knees', 'Hips back, back flat'] },
+  leg_curl: { name: 'Seated leg curl', zh: '坐姿腿弯举', w: 'lb', start: 40, goal: 70,
+    uses: 'Precor seated leg curl (machine #52)',
+    cues: ['Line your knee up with the machine’s pivot', 'Thigh pad snug on your legs', 'Curl heels down and back, pause 1 s, 3 s up', 'Hips stay on the seat'],
+    caps: ['Legs out, pad behind heels', 'Curl heels under seat'] },
+  cable_pulldown_1arm: { name: 'Half-kneeling 1-arm cable pulldown', zh: '单臂跪姿下拉', w: 'lb', start: 15, goal: 30,
+    uses: 'Precor FTS Glide cable tower: top pulley + one D-handle; a mat under your knee',
+    cues: ['Half-kneel; the knee on the working-arm side goes down', 'Start with the arm long and let the shoulder reach up for a stretch', 'Pull your elbow down to your back pocket', 'Shoulder stays away from your ear — this trains the lats, not the upper traps'],
+    caps: ['Arm long, feel stretch', 'Elbow to back pocket'] },
+  pallof: { name: 'Pallof press', zh: '抗旋转推', w: 'lb', start: 10, goal: 25,
+    uses: 'FTS Glide cable tower: pulley at chest height + D-handle',
+    cues: ['Stand side-on to the tower, feet hip-width', 'Handle at your breastbone, press straight out', 'Hold 2 s; do not let the cable twist you', 'Breathe out as you press, ribs down'],
+    caps: ['Side-on, handle at chest', 'Press out, don’t twist'] },
+  dead_bug: { name: 'Dead bug', zh: '死虫', w: 'none', startTxt: '8 / side, slow', goalTxt: '12 / side, 3 s each', goalReps: 12,
+    uses: 'A mat',
+    cues: ['Low back stays pressed into the mat the whole time', 'Slowly reach the opposite arm and leg out', 'Breathe out as you reach', 'Only go as low as you can keep your back down'],
+    caps: ['Back flat, knees 90°', 'Opposite arm & leg out'] },
+  assisted_pullup: { name: 'Assisted pull-up', zh: '辅助引体向上', w: 'assist', start: 70, goal: 30,
+    uses: 'Precor assisted chin/dip machine (kneel on the pad)',
+    cues: ['Kneel on the pad, hands on the angled handles', 'Start hanging with arms straight, shoulders pulled down', 'Pull your chest toward the handles, elbows down to your ribs', 'Lower in 3 s. Less assistance = harder'],
+    caps: ['Kneel, arms straight', 'Chest up to handles'] },
+  cable_kickback: { name: 'Cable glute kickback', zh: '绳索后踢腿', w: 'lb', start: 10, goal: 25,
+    uses: 'FTS Glide cable tower: bottom pulley + ankle strap',
+    cues: ['Hold the frame, hinge forward a little', 'Kick your heel back and slightly up, knee nearly straight', 'Squeeze the glute; do not swing or arch your back', 'Slow on the way back'],
+    caps: ['Strap on ankle', 'Kick back, squeeze'] },
+  seated_row: { name: 'Seated row machine', zh: '坐姿划船', w: 'lb', start: 50, goal: 80,
+    uses: 'Precor seated row (machine #53)',
+    cues: ['Chest on the pad; set the seat so handles are at chest height', 'Pull your elbows back past your ribs', 'Shoulders down — no shrugging', 'Pause 1 s, return slowly'],
+    caps: ['Chest on pad, arms long', 'Elbows back, shoulders down'] },
+  ball_curl: { name: 'Stability-ball hamstring curl', zh: '瑞士球腿弯举', w: 'none', startTxt: '8–10 reps', goalTxt: '15 reps, hips high', goalReps: 15,
+    uses: 'Stability (Swiss) ball + a mat',
+    cues: ['Heels on the ball, lift hips into a straight line', 'Roll the ball in by bending your knees; hips stay high', 'Roll out slowly', 'Too hard? Keep hips up and just hold the bridge'],
+    caps: ['Hips up, heels on ball', 'Roll ball in, hips high'] },
+  rear_delt: { name: 'Reverse fly machine', zh: '反向飞鸟', w: 'lb', start: 20, goal: 35,
+    uses: 'Precor rear delt / pec fly (machine #46) — sit facing the pad',
+    cues: ['Sit facing the pad, handles at shoulder height', 'Slight bend in the elbows, open your arms wide', 'Think “shoulders back and down”, never up', 'Light weight, slow'],
+    caps: ['Seen from above: arms in front', 'Open wide to a T'] },
+  cable_crunch: { name: 'Kneeling cable crunch', zh: '跪姿绳索卷腹', w: 'lb', start: 30, goal: 50,
+    uses: 'FTS Glide cable tower: top pulley + rope; mat under knees',
+    cues: ['Kneel facing the tower, rope beside your ears', 'Curl your ribs toward your hips — hips do not move back', 'Breathe out hard at the bottom', 'Arms stay still; abs do the work'],
+    caps: ['Kneel, rope by ears', 'Curl ribs to hips'] },
+  db_row: { name: 'One-arm dumbbell row', zh: '单臂哑铃划船', w: 'lb', start: 15, goal: 30,
+    uses: 'One dumbbell + flat bench',
+    cues: ['Knee and hand on the bench, back flat', 'Pull the dumbbell toward your hip pocket, not your armpit', 'Elbow close to your body', 'Lower slowly to a full stretch'],
+    caps: ['Knee & hand on bench', 'Pull to hip pocket'] },
+  step_up: { name: 'Dumbbell step-up (low step)', zh: '哑铃踏步（低台）', w: 'db2', start: 20, goal: 50,
+    uses: 'A pair of dumbbells + the blue aerobic step with 1–2 risers (low: about shin height)',
+    cues: ['Whole foot on the step', 'Lean forward a little and push through the heel', 'Do not push off the back foot', 'Keep the step low. Any knee pain → swap for cable pull-through'],
+    caps: ['One foot on low step', 'Push through heel, stand'] },
+  side_plank: { name: 'Side plank', zh: '侧平板', w: 'none', unit: 'sec', startTxt: '20–30 s / side', goalTxt: '60 s / side', goalReps: 60,
+    uses: 'A mat',
+    cues: ['Elbow under shoulder', 'Lift hips so your body is one straight line', 'Too hard? Bend your knees', 'Keep breathing'],
+    caps: ['Elbow under shoulder', 'Lift hips, straight line'] },
+  cable_abduction: { name: 'Standing cable hip abduction', zh: '站姿绳索髋外展', w: 'lb', start: 10, goal: 20,
+    uses: 'FTS Glide cable tower: bottom pulley + ankle strap',
+    cues: ['Stand side-on, strap on the outside ankle', 'Hold the frame, stand tall', 'Sweep the leg out, toes pointing forward', 'Slow back in; do not lean'],
+    caps: ['Strap on outside ankle', 'Sweep leg out'] },
+  reverse_crunch: { name: 'Reverse crunch on bench', zh: '仰卧举腿卷腹', w: 'none', startTxt: '10 reps', goalTxt: '15 slow reps', goalReps: 15,
+    uses: 'Flat bench',
+    cues: ['Hold the bench behind your head', 'Knees at 90°, curl your hips up off the bench', 'Lower slowly; do not swing', 'A small range is fine'],
+    caps: ['Knees 90°, grip bench', 'Curl hips up'] },
+  chest_press: { name: 'Converging chest press', zh: '坐姿推胸', w: 'lb', start: 20, goal: 40,
+    uses: 'Precor converging chest press (machine #44)',
+    cues: ['Set the seat so handles are at mid-chest', 'Back and shoulder blades on the pad', 'Press forward, stop just before your elbows lock', 'Take 3 s to come back'],
+    caps: ['Back on pad, hands at chest', 'Press forward'] },
+  face_pull: { name: 'Cable face pull', zh: '绳索面拉', w: 'lb', start: 15, goal: 30,
+    uses: 'FTS Glide cable tower: pulley at face height + rope',
+    cues: ['Thumbs toward you, arms long', 'Pull the rope toward your ears, elbows wide', 'Shoulders stay down — feel it between your shoulder blades', 'Light and slow'],
+    caps: ['Arms long, rope at face', 'Pull to ears, elbows wide'] },
+  pull_through: { name: 'Cable pull-through', zh: '绳索髋伸', w: 'lb', start: 30, goal: 60,
+    uses: 'FTS Glide cable tower: bottom pulley + rope',
+    cues: ['Face away, rope between your legs, walk out 2 steps', 'Hips back, back flat, slight knee bend', 'Snap hips forward and squeeze glutes', 'Arms are just hooks — do not lift with them'],
+    caps: ['Face away, hips back', 'Snap hips forward'] },
+  pushdown: { name: 'Rope triceps pushdown', zh: '绳索下压', w: 'lb', start: 15, goal: 30,
+    uses: 'FTS Glide cable tower: top pulley + rope',
+    cues: ['Elbows pinned to your sides', 'Push down and split the rope at the bottom', 'Only your forearms move', 'Slow on the way up'],
+    caps: ['Elbows pinned', 'Push down, split rope'] },
+  goblet_squat: { name: 'Kettlebell goblet box squat', zh: '壶铃高脚杯箱式深蹲', w: 'kb', start: 17.6, goal: 35.3,
+    startTxt: '8 kg bell (pink is usually 8 kg — check the number)', goalTxt: '16 kg bell',
+    uses: 'Competition kettlebell + a bench as the box',
+    cues: ['Hold the bell at your chest by the horns', 'Sit back and down until you lightly touch the bench', 'Knees follow toes, chest tall', 'Stand through your heels. Any knee pain → do cable pull-through instead'],
+    caps: ['Bell at chest', 'Sit back to bench'] },
+};
+const WU_LOWER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 2 × 10 glute bridges on a mat';
+const WU_UPPER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 10 band pull-aparts + 10 arm circles each way';
+const DAYS = [
+  { key: 'mon', tab: 'Mon', name: 'Monday · Glutes & hamstrings', focus: 'Hip-driven glute work, no deep squats', first: WU_LOWER, blocks: [
+    { rest: 75, items: [['hip_thrust', 3, '10'], ['cable_pulldown_1arm', 3, '10 / side']] },
+    { rest: 60, items: [['db_rdl', 3, '10'], ['pallof', 3, '10 / side']] },
+    { rest: 45, items: [['leg_curl', 3, '12'], ['dead_bug', 3, '8 / side']] }] },
+  { key: 'tue', tab: 'Tue', name: 'Tuesday · Back lines & abs', focus: 'Lats, rear shoulders, posture', first: WU_UPPER, blocks: [
+    { rest: 60, items: [['assisted_pullup', 3, '8'], ['cable_kickback', 3, '12 / side']] },
+    { rest: 60, items: [['seated_row', 3, '12'], ['ball_curl', 3, '10']] },
+    { rest: 45, items: [['rear_delt', 3, '15'], ['cable_crunch', 3, '12']] }] },
+  { key: 'wed', tab: 'Wed', name: 'Wednesday · Knee-friendly legs & core', focus: 'Legs without heavy squats', first: WU_LOWER, blocks: [
+    { rest: 60, items: [['pull_through', 3, '12'], ['db_row', 3, '10 / side']] },
+    { rest: 45, items: [['step_up', 3, '10 / leg'], ['side_plank', 3, '30 s / side']] },
+    { rest: 45, items: [['cable_abduction', 3, '12 / side'], ['reverse_crunch', 3, '12']] }] },
+  { key: 'thu', tab: 'Thu', name: 'Thursday · Upper body shape', focus: 'More back than front, light arms', first: WU_UPPER, blocks: [
+    { rest: 60, items: [['chest_press', 3, '10'], ['assisted_pullup', 3, '8']] },
+    { rest: 60, items: [['face_pull', 3, '15'], ['cable_kickback', 3, '12 / side']] },
+    { rest: 45, items: [['pushdown', 3, '12'], ['dead_bug', 3, '8 / side']] }] },
+  { key: 'fri', tab: 'Fri', name: 'Friday · Glutes & back', focus: 'Second big glute day of the week', first: WU_LOWER, blocks: [
+    { rest: 60, items: [['hip_thrust', 3, '12'], ['seated_row', 3, '12']] },
+    { rest: 60, items: [['goblet_squat', 3, '10'], ['cable_pulldown_1arm', 3, '10 / side']] },
+    { rest: 45, items: [['cable_abduction', 3, '15 / side'], ['pallof', 3, '10 / side']] }] },
+];
+const BODY_GOAL_KG = 52;
+
+// ===== App: render plan, log, charts, storage =====
+(function () {
+  const KEY = 'fan-gym-log-v1';
+  const LB2KG = 0.45359237;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const n1 = x => { const r = Math.round(x * 10) / 10; return (Math.abs(r - Math.round(r)) < 1e-9 ? Math.round(r) : r).toString(); };
+  const kg = lb => n1(lb * LB2KG), lb = k => n1(k / LB2KG);
+
+  // ---------- dates ----------
+  function dstr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  const today = () => dstr(new Date());
+  const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dlabel(s) { const [y, m, d] = s.split('-').map(Number); const dt = new Date(y, m - 1, d); return DOW[dt.getDay()] + ' ' + d + ' ' + MON[m - 1]; }
+  const dtime = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+
+  // ---------- storage ----------
+  let DB = { v: 1, ex: {}, bw: {} }, MODE = 'local', LOAD_ERR = null, RAW = null;
+  function load() {
+    try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) { MODE = 'none'; return; }
+    try { RAW = localStorage.getItem(KEY); } catch (e) { LOAD_ERR = e; return; }
+    if (RAW == null) return;
+    try {
+      const d = JSON.parse(RAW);
+      if (!d || typeof d !== 'object' || typeof d.ex !== 'object' || typeof d.bw !== 'object' || !d.ex || !d.bw) throw new Error('unexpected format');
+      DB = d;
+    } catch (e) { LOAD_ERR = e; }
+  }
+  function persist() {
+    if (LOAD_ERR || MODE === 'none') return !LOAD_ERR; // 'none' keeps in memory only
+    try { localStorage.setItem(KEY, JSON.stringify(DB)); scheduleSync(); return true; }
+    catch (e) { showStore('Could not save just now (' + e.name + '). Your last changes are only in memory.', true); return false; }
+  }
+  function showStore(msg, bad) { const el = $('#store'); el.textContent = msg; el.classList.toggle('bad', !!bad); }
+  function storeLine() {
+    if (LOAD_ERR) return showStore('Not saving: your saved log could not be read (see below).', true);
+    if (MODE === 'none') return showStore('Can’t save on this device — this browser blocks storage. Entries will be lost when you close the page.', true);
+    if (SYNC) {
+      const where = `this phone + your private GitHub repo ${SYNC.owner}/${SYNC.repo}`;
+      if (SYNC_STATE === 'error') return showStore(`Saved on this phone only for now. GitHub problem: ${SYNC_ERR}`, true);
+      if (SYNC_STATE === 'busy') return showStore(`Saving to: ${where} · syncing…`);
+      return showStore(`Saving to: ${where}${LAST_SYNC ? ' · last synced ' + LAST_SYNC.toTimeString().slice(0, 5) : ''}`);
+    }
+    showStore('Saving to: this browser on this device only (local storage). Not permanent yet — set up “Permanent save (GitHub)” below.');
+  }
+  function loadErrorBanner() {
+    if (!LOAD_ERR) return;
+    $('#loaderr').innerHTML = `<div class="banner"><b>Your saved log didn’t load.</b> Nothing has been overwritten, and nothing will be saved until it loads properly.<br>
+      <button class="btn fill" id="reloadBtn">Reload</button><button class="btn" id="rawBtn">Copy the saved data</button>${SYNC ? '<button class="btn" id="restoreBtn">Restore from GitHub</button>' : ''}<span id="rawMsg" class="saved"></span></div>`;
+    if (SYNC) $('#restoreBtn').onclick = async () => {
+      if (!confirm('Replace the unreadable log on this phone with the copy in GitHub?')) return;
+      try { const { data } = await pull(); if (!data) { alert('No log found in GitHub yet.'); return; } localStorage.setItem(KEY, JSON.stringify(data)); location.reload(); }
+      catch (e) { alert('Could not restore: ' + e.message); }
+    };
+    $('#reloadBtn').onclick = () => location.reload();
+    $('#rawBtn').onclick = () => copyText(RAW || '', $('#rawMsg'));
+  }
+
+  // ---------- parsing ----------
+  function parseW(raw, defUnit) { // returns {v} in defUnit's base (lb for gym, kg for body) or {err}
+    const s = String(raw).trim().toLowerCase().replace(/,/g, '.');
+    if (!s) return { v: null };
+    let m = s.match(/^(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)\s*(kg|kgs|lb|lbs)?$/);
+    let val, unit;
+    if (m) { val = parseFloat(m[1]) * parseFloat(m[2]); unit = m[3]; }
+    else { m = s.match(/^(\d+(?:\.\d+)?)\s*(kg|kgs|lb|lbs)?$/); if (!m) return { err: true }; val = parseFloat(m[1]); unit = m[2]; }
+    unit = unit ? (unit.startsWith('kg') ? 'kg' : 'lb') : defUnit;
+    if (unit !== defUnit) val = defUnit === 'lb' ? val / LB2KG : val * LB2KG;
+    return { v: Math.round(val * 10) / 10 };
+  }
+  const DBS = [2, 3, 5, 8, 10, 12, 15, 17.5, 20, 22.5, 25, 27.5, 30, 35, 40, 45, 50, 55, 60];
+  const KBS = [4, 6, 8, 10, 12, 14, 16, 18, 20, 24];
+  const range = (a, b, st) => { const o = []; for (let x = a; x <= b + 1e-9; x += st) o.push(Math.round(x * 10) / 10); return o; };
+  function wValues(id, ex) {
+    if (ex.w === 'db2') return DBS.map(d => d * 2);
+    if (ex.w === 'kb') return KBS.map(k => Math.round(k / LB2KG * 10) / 10);
+    if (id === 'db_row') return DBS.slice();
+    if (ex.w === 'assist') return range(0, 150, 5);
+    if (id === 'hip_thrust') return range(45, 255, 5);
+    return range(5, Math.max(150, Math.ceil(ex.goal * 2 / 5) * 5), 5);
+  }
+  function wFmt(ex, v) {
+    if (v == null) return '';
+    if (ex.w === 'db2') return `2 × ${n1(v / 2)} lb`;
+    if (ex.w === 'kb') return `${kg(v)} kg (${n1(v)} lb)`;
+    if (ex.w === 'assist') return `${n1(v)} lb assist`;
+    return `${n1(v)} lb`;
+  }
+  const repValues = ex => ex.unit === 'sec' ? range(5, 120, 5) : range(0, 30, 1);
+  const repFmt = ex => v => ex.unit === 'sec' ? v + ' s' : String(v);
+  // Fill a <select>: grey "hint" option (value "") sits right before the hinted value so the wheel opens near it.
+  function fillSelect(sel, values, fmt, cur, hint, hintWord) {
+    const vals = values.slice(); const has = v => vals.some(x => Math.abs(x - v) < 0.051);
+    if (cur != null && !has(cur)) vals.push(cur); if (hint != null && !has(hint)) vals.push(hint);
+    vals.sort((a, b) => a - b);
+    const ph = `<option value="">${hint != null ? esc(hintWord + ' ' + fmt(hint)) : '— choose'}</option>`;
+    let pos = hint == null ? 0 : vals.findIndex(x => x >= hint - 0.051); if (pos < 0) pos = vals.length;
+    let h = ''; vals.forEach((v, i) => { if (i === pos) h += ph; h += `<option value="${v}"${cur != null && Math.abs(cur - v) < 0.051 ? ' selected' : ''}>${esc(fmt(v))}</option>`; });
+    if (pos === vals.length) h += ph;
+    sel.innerHTML = h; if (cur == null) sel.value = '';
+    sel.classList.toggle('empty', cur == null);
+  }
+  const parseRep = s => { s = String(s).trim(); if (!s) return null; const v = parseInt(s, 10); return isNaN(v) ? null : v; };
+
+  // ---------- helpers on data ----------
+  const live = o => { const r = {}; for (const k in (o || {})) if (o[k] && !o[k].del) r[k] = o[k]; return r; };
+  const exEntries = id => live(DB.ex[id]);
+  const bwLive = () => live(DB.bw);
+  function sortedDates(obj) { return Object.keys(obj).sort(); }
+  function lastBefore(id, date) { const e = exEntries(id); const ds = sortedDates(e).filter(d => d < date); return ds.length ? { d: ds[ds.length - 1], ...e[ds[ds.length - 1]] } : null; }
+  const totalReps = e => (e.reps || []).reduce((a, b) => a + (b || 0), 0);
+  function wText(ex, e) { return ex.w === 'none' || e.v == null ? '' : wFmt(ex, e.v); }
+  function repsText(ex, e) { const r = (e.reps || []).map(x => x == null ? '–' : x).join(', '); return r ? (ex.unit === 'sec' ? r + ' s' : r) : ''; }
+  function entryText(ex, e) { return [wText(ex, e), repsText(ex, e) && ((ex.w === 'none' ? '' : '· ') + (ex.unit === 'sec' ? '' : 'reps ') + repsText(ex, e))].filter(Boolean).join(' '); }
+
+  // ---------- display of start / goal ----------
+  function fmtTarget(ex, which) {
+    const v = ex[which], txt = ex[which + 'Txt'];
+    switch (ex.w) {
+      case 'none': return [txt, 'no weight to choose'];
+      case 'db2': return [`2 × ${n1(v / 2)} lb`, `2 × ${kg(v / 2)} kg · log “2 x ${n1(v / 2)}”`];
+      case 'assist': return [`${n1(v)} lb assist`, `${kg(v)} kg · ${which === 'goal' ? 'lower = stronger' : 'on the pin'}`];
+      case 'kb': return [`${kg(v)} kg bell`, `= ${n1(v)} lb${which === 'start' ? ' · pink is usually 8 kg, check the number' : ''}`];
+      default: return [`${n1(v)} lb`, `${kg(v)} kg${txt ? ' · ' + txt : ''}`];
+    }
+  }
+
+  // ---------- charts (own SVG, two stacked panels) ----------
+  function chartSVG(pts, o) {
+    // pts: [{d, v, r}] sorted by date. o: {goal, goalR, noLine, noBars, unit}
+    const W = 340, L = 34, R = 10, top = 10, lineH = o.noLine ? 0 : 110, gap = o.noLine || o.noBars ? 0 : 16, barH = o.noBars ? 0 : 52, H = top + lineH + gap + barH + 20;
+    const t = pts.map(p => dtime(p.d)); const t0 = Math.min(...t), t1 = Math.max(...t);
+    const X = i => t1 === t0 ? (L + (W - R)) / 2 : L + (t[i] - t0) / (t1 - t0) * (W - R - L);
+    let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">`;
+    const colW = pts.length > 1 ? Math.max(14, Math.min(40, (W - L - R) / pts.length)) : 40;
+    if (!o.noLine) {
+      const vals = pts.map(p => p.v).filter(v => v != null); if (o.goal != null) vals.push(o.goal);
+      let mn = Math.min(...vals), mx = Math.max(...vals); if (!vals.length) { mn = 0; mx = 1; }
+      if (mx - mn < 2) { mn -= 1; mx += 1; } const pad = (mx - mn) * 0.12; mn -= pad; mx += pad;
+      const Y = v => top + lineH - (v - mn) / (mx - mn) * lineH;
+      s += `<line class="cg" x1="${L}" y1="${top}" x2="${W - R}" y2="${top}"/><line class="cg" x1="${L}" y1="${top + lineH}" x2="${W - R}" y2="${top + lineH}"/>`;
+      s += `<text class="ct" x="${L - 4}" y="${top + 9}" text-anchor="end">${n1(mx)}</text><text class="ct" x="${L - 4}" y="${top + lineH}" text-anchor="end">${n1(mn)}</text><text class="ct" x="${L}" y="${top + lineH + 12}">${o.unit}</text>`;
+      if (o.goal != null) { const gy = Y(o.goal); s += `<line class="cgoal" x1="${L}" y1="${gy}" x2="${W - R}" y2="${gy}"/><text class="cgt" x="${W - R}" y="${gy - 4}" text-anchor="end">Goal ${n1(o.goal)}${o.lowerBetter ? ' (lower = better)' : ''}</text>`; }
+      const lp = pts.map((p, i) => p.v == null ? null : [X(i), Y(p.v)]).filter(Boolean);
+      if (lp.length > 1) s += `<polyline class="cl" points="${lp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>`;
+      lp.forEach(p => s += `<circle class="cp" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>`);
+    }
+    if (!o.noBars) {
+      const by = top + lineH + gap; const rv = pts.map(p => p.r || 0); let mx = Math.max(1, ...rv, o.goalR || 0);
+      const Y = v => by + barH - v / mx * barH;
+      s += `<line class="cg" x1="${L}" y1="${by + barH}" x2="${W - R}" y2="${by + barH}"/><text class="ct" x="${L - 4}" y="${by + 9}" text-anchor="end">${mx}</text><text class="ct" x="${L - 4}" y="${by + barH}" text-anchor="end">0</text>`;
+      pts.forEach((p, i) => { if (p.r) { const bw = Math.min(colW * 0.6, 18); s += `<rect class="cb" x="${(X(i) - bw / 2).toFixed(1)}" y="${Y(p.r).toFixed(1)}" width="${bw.toFixed(1)}" height="${(by + barH - Y(p.r)).toFixed(1)}" rx="2"/>`; } });
+      if (o.goalR) { const gy = Y(o.goalR); s += `<line class="cgoal" x1="${L}" y1="${gy}" x2="${W - R}" y2="${gy}"/><text class="cgt" x="${W - R}" y="${gy - 3}" text-anchor="end">Goal ${o.goalR}</text>`; }
+      s += `<text class="ct" x="${L}" y="${by + barH + 12}">total ${o.repUnit || 'reps'} / day</text>`;
+    }
+    const yl = H - 4;
+    s += `<text class="ct" x="${L}" y="${yl}">${dlabel(pts[0].d)}</text>`;
+    if (pts.length > 1) s += `<text class="ct" x="${W - R}" y="${yl}" text-anchor="end">${dlabel(pts[pts.length - 1].d)}</text>`;
+    pts.forEach((p, i) => s += `<rect class="csel" data-sel="${i}" x="${(X(i) - colW / 2).toFixed(1)}" y="${top}" width="${colW.toFixed(1)}" height="${H - top - 18}" style="display:none"/><rect class="chit" data-i="${i}" x="${(X(i) - colW / 2).toFixed(1)}" y="0" width="${colW.toFixed(1)}" height="${H}"/>`);
+    return s + '</svg>';
+  }
+  function mountChart(box, pts, o, describe) {
+    box.innerHTML = chartSVG(pts, o) + `<div class="tapinfo empty">Tap a day on the chart to see its numbers.</div>`;
+    const info = $('.tapinfo', box);
+    box.querySelector('svg').addEventListener('click', ev => {
+      const h = ev.target.closest('.chit'); if (!h) return; const i = +h.dataset.i;
+      $$('.csel', box).forEach(r => r.style.display = (+r.dataset.sel === i) ? '' : 'none');
+      info.classList.remove('empty'); info.textContent = describe(pts[i]);
+    });
+  }
+  function exPoints(id) { const e = exEntries(id); return sortedDates(e).map(d => ({ d, v: e[d].v, r: totalReps(e[d]), e: e[d] })); }
+  function exChartOpts(ex, sets) {
+    const o = { unit: ex.w === 'assist' ? 'lb assist' : 'lb', repUnit: ex.unit === 'sec' ? 'seconds' : 'reps' };
+    if (ex.w === 'none') { o.noLine = true; o.goalR = (ex.goalReps || 0) * (sets || 3); }
+    else { o.goal = ex.goal; o.lowerBetter = ex.w === 'assist'; }
+    return o;
+  }
+  const describeEx = ex => p => `${dlabel(p.d)} · ${entryText(ex, p.e)}${p.r ? ` · total ${p.r}${ex.unit === 'sec' ? ' s' : ''}` : ''}${p.e.note ? ' · “' + p.e.note + '”' : ''}`;
+
+  // ---------- build UI ----------
+  const todayIdx = (() => { const g = new Date().getDay(); return g >= 1 && g <= 5 ? g - 1 : -1; })();
+  function buildTabs() {
+    const nav = $('#tabs');
+    nav.innerHTML = DAYS.map((d, i) => `<button role="tab" data-tab="${i}" aria-selected="false">${d.tab}${i === todayIdx ? '<span class="dot" title="today"></span>' : ''}</button>`).join('') + `<button role="tab" data-tab="stats" aria-selected="false">Stats</button>`;
+    nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+  }
+  function cardHTML(dayKey, bi, ii, item) {
+    const [id, sets, reps] = item, ex = EX[id], tag = 'ABC'[bi] + (ii + 1);
+    const [p1, p2] = DRAW.panels(id);
+    const [ss, ssub] = fmtTarget(ex, 'start'), [gs, gsub] = fmtTarget(ex, 'goal');
+    const wLabel = ex.w === 'assist' ? 'Assistance (lb) — lower is better' : ex.w === 'db2' ? 'Dumbbells (pair, lb)' : ex.w === 'kb' ? 'Kettlebell' : 'Weight (lb)';
+    const setLbl = ex.unit === 'sec' ? 'sec' : 'reps';
+    let setsH = ''; for (let k = 0; k < sets; k++) setsH += `<label class="fld">Set ${k + 1} ${setLbl}<select data-k="r${k}"></select></label>`;
+    return `<article class="card" data-ex="${id}" data-sets="${sets}" data-reps="${esc(reps)}" id="c-${dayKey}-${id}">
+      <div><span class="tag">${tag}</span><h4>${esc(ex.name)}</h4><span class="zh">${esc(ex.zh)}</span></div>
+      <div class="sr">${sets} × ${esc(reps)}</div>
+      <div class="sg"><div><b>Start with</b><span>${esc(ss)}</span><small>${esc(ssub)}</small></div><div><b>Goal ~6 months</b><span>${esc(gs)}</span><small>${esc(gsub)}</small></div></div>
+      <div class="pics"><figure>${p1}<figcaption><b>Start:</b> ${esc(ex.caps[0])}</figcaption></figure><figure>${p2}<figcaption><b>Finish:</b> ${esc(ex.caps[1])}</figcaption></figure></div>
+      <div class="uses"><b>Uses:</b> ${esc(ex.uses)}</div>
+      <ul class="cues">${ex.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      <div class="log">
+        <div class="lt" data-k="last"></div>
+        ${ex.w === 'none' ? '' : `<label class="fld">${wLabel}<select data-k="w"></select></label>`}
+        <div class="sets">${setsH}</div>
+        <label class="fld note">Note (optional)<input data-k="note" autocomplete="off" placeholder="anything different today"></label>
+        <div class="row2"><button class="btn" data-k="same">Same as last time</button><span class="saved" data-k="saved">Saved ✓</span></div>
+        <details class="hist"><summary data-k="hsum">History</summary><div data-k="hlist"></div></details>
+        <div class="chart" data-k="chart"></div>
+      </div></article>`;
+  }
+  function buildPanels() {
+    const main = $('#panels');
+    let h = '';
+    DAYS.forEach((d, di) => {
+      h += `<section class="panel" data-panel="${di}"><div class="dayhead"><h2>${esc(d.name)}</h2><div class="focus">${esc(d.focus)}</div>
+        <div class="first"><b>First:</b> ${esc(d.first)}</div>
+        <div class="restnote">About 38 min total. Spare minutes? Finish with more incline walking.</div></div>`;
+      d.blocks.forEach((b, bi) => {
+        const L = 'ABC'[bi];
+        h += `<section class="block"><h3>Block ${L} · Alternate the two · 3 rounds · rest ${b.rest} s</h3>
+          <p class="how">One set of ${L}1, then one set of ${L}2, rest ${b.rest} s. Repeat until you’ve done 3 rounds.</p>`;
+        b.items.forEach((it, ii) => h += cardHTML(d.key, bi, ii, it));
+        h += `</section>`;
+      });
+      h += `<div class="bwslot"></div>` + rulesHTML() + `</section>`;
+    });
+    h += `<section class="panel stats" data-panel="stats"><h2>Stats</h2><p class="how" style="margin:0 2px;color:var(--muted);font-size:14px">Line = weight over time · bars = total reps that day · dashed = goal. Tap a day for its numbers.</p><div id="statsList"></div></section>`;
+    main.innerHTML = h;
+    $$('.card[data-ex]').forEach(bindCard);
+  }
+  function rulesHTML() {
+    return `<section class="rules card"><h3>Rules</h3><ul>
+      <li><b>Week 1 is a test.</b> Start weights are my guesses. Pick a weight where the last 2 reps are hard but your form stays clean.</li>
+      <li><b>Add weight</b> when you get the top reps on all 3 sets with 1–2 reps to spare: machines & cables +5 lb, dumbbells +2.5–5 lb each, barbell +10 lb, kettlebell → next bell. Assisted pull-up: take 5–10 lb of assistance off.</li>
+      <li><b>Missed reps?</b> Keep the same weight until you get them.</li>
+      <li><b>Easier week</b> every 6th week, or after bad sleep / illness / a joint aching 2 sessions in a row: same exercises, 2 rounds instead of 3, about 20% lighter.</li>
+      <li><b>Knees:</b> squeaking with no pain is usually harmless. Pain, swelling or the knee giving way → stop that exercise and see a physio.</li>
+      <li><b>No typing:</b> tap a box and pick from the list. The list opens right next to what you did last time.</li>
+      <li><b>Grey words</b> in a box (“last 65 lb”, “try 10”) are hints from last time or the suggested start. They are never saved — pick a number, or tap “Same as last time”. To clear a box, pick the grey line.</li>
+      <li><b>Dumbbell pair:</b> pick “2 × 15 lb”; charts count it as 30 lb total. Kettlebells are listed in kg with the lb next to them.</li>
+    </ul></section>`;
+  }
+  // ---- per-card logic ----
+  function readCard(card) {
+    const ex = EX[card.dataset.ex], sets = +card.dataset.sets;
+    const wi = $('[data-k=w]', card); let v = null, raw = '';
+    if (wi && wi.value !== '') { v = parseFloat(wi.value); raw = wFmt(ex, v); }
+    const reps = []; for (let k = 0; k < sets; k++) reps.push(parseRep($(`[data-k=r${k}]`, card).value));
+    const note = $('[data-k=note]', card).value.trim();
+    return { raw, v, reps, note };
+  }
+  function saveCard(card) {
+    const id = card.dataset.ex; const r = readCard(card);
+    if (LOAD_ERR) { flash(card, 'Not saved — log didn’t load', true); return; }
+    const d = today(); DB.ex[id] = DB.ex[id] || {};
+    const empty = r.v == null && r.reps.every(x => x == null) && !r.note;
+    if (empty) DB.ex[id][d] = { del: true, ts: Date.now() }; else DB.ex[id][d] = { raw: r.raw, v: r.v, reps: r.reps, note: r.note, ts: Date.now() };
+    const ok = persist();
+    refreshEx(id, card);
+    flash(card, ok ? (MODE === 'none' ? 'Kept (not saved on device)' : 'Saved ✓') : 'Not saved', !ok || MODE === 'none');
+  }
+  function flash(card, msg, bad) { const s = $('[data-k=saved]', card); s.textContent = msg; s.style.color = bad ? 'var(--warn)' : ''; s.classList.add('show'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('show'), 1800); }
+  function bindCard(card) {
+    const id = card.dataset.ex;
+    $$('input, select', card).forEach(inp => inp.addEventListener('change', () => saveCard(card)));
+    $('[data-k=same]', card).addEventListener('click', () => {
+      const last = lastBefore(id, today()); if (!last) return;
+      if (LOAD_ERR) { flash(card, 'Not saved — log didn’t load', true); return; }
+      const sets = +card.dataset.sets, cur = exEntries(id)[today()];
+      DB.ex[id] = DB.ex[id] || {};
+      DB.ex[id][today()] = { raw: last.raw || '', v: last.v == null ? null : last.v, reps: Array.from({ length: sets }, (_, k) => (last.reps || [])[k] == null ? null : last.reps[k]), note: cur ? cur.note : '', ts: Date.now() };
+      const ok = persist(); refreshEx(id);
+      flash(card, ok ? (MODE === 'none' ? 'Kept (not saved on device)' : 'Saved ✓') : 'Not saved', !ok || MODE === 'none');
+    });
+    $('[data-k=hlist]', card).addEventListener('click', e => {
+      const b = e.target.closest('button[data-del]'); if (!b) return;
+      if (!confirm('Delete the entry for ' + dlabel(b.dataset.del) + '?')) return;
+      if (LOAD_ERR) return; DB.ex[id][b.dataset.del] = { del: true, ts: Date.now() }; persist(); refreshEx(id);
+    });
+    fillCard(card);
+  }
+  function fillCard(card, skipInputs) {
+    const id = card.dataset.ex, ex = EX[id], sets = +card.dataset.sets, d = today();
+    const cur = exEntries(id)[d], last = lastBefore(id, d);
+    const set = (k, val) => { const i = $(`[data-k=${k}]`, card); if (i && document.activeElement !== i && !skipInputs) i.value = val == null ? '' : val; };
+    set('note', cur ? cur.note : '');
+    // choices + grey hints (hint option is never saved)
+    const wi = $('[data-k=w]', card);
+    if (wi) { const lv = last && last.v != null ? last.v : null; fillSelect(wi, wValues(id, ex), v => wFmt(ex, v), cur ? cur.v : null, lv != null ? lv : ex.start, lv != null ? 'last' : 'try'); }
+    const tgt = parseInt(card.dataset.reps, 10) || null;
+    for (let k = 0; k < sets; k++) { const lr = last ? (last.reps || [])[k] : null; const cv = cur ? (cur.reps || [])[k] : null; fillSelect($(`[data-k=r${k}]`, card), repValues(ex), repFmt(ex), cv == null ? null : cv, lr != null ? lr : tgt, lr != null ? 'last' : 'try'); }
+    $('[data-k=last]', card).innerHTML = last ? `Last time · <b>${dlabel(last.d)}</b>: ${esc(entryText(ex, last))}${last.note ? ' · “' + esc(last.note) + '”' : ''}` : 'Last time: none yet — this is your first one.';
+    $('[data-k=same]', card).disabled = !last;
+    // history
+    const pts = exPoints(id);
+    $('[data-k=hsum]', card).textContent = `History (${pts.length})`;
+    $('[data-k=hlist]', card).innerHTML = pts.length ? pts.slice().reverse().map(p => `<div class="hrow"><span><b>${dlabel(p.d)}</b> · ${esc(entryText(ex, p.e))}${p.e.note ? ' · “' + esc(p.e.note) + '”' : ''}</span><button class="x" data-del="${p.d}" aria-label="Delete ${dlabel(p.d)}">✕</button></div>`).join('') : '<div class="hrow">Nothing logged yet.</div>';
+    const ch = $('[data-k=chart]', card);
+    if (pts.length >= 2) mountChart(ch, pts, exChartOpts(ex, sets), describeEx(ex)); else ch.innerHTML = '';
+  }
+  function refreshEx(id) { $$(`.card[data-ex="${id}"]`).forEach(c => fillCard(c)); if (currentTab === 'stats') renderStats(); }
+
+  // ---------- body weight ----------
+  function buildBW() {
+    const el = document.createElement('section');
+    el.className = 'card bw'; el.id = 'bw';
+    el.innerHTML = `<h4>Body weight</h4><div class="lt" style="font-size:14px;color:var(--muted);margin:4px 0 8px">Once a day, same time (e.g. morning, after the bathroom). Same box on every day.</div>
+      <div class="bwrow"><label class="fld">Body weight (kg)<select id="bwIn"></select></label></div>
+      <div class="err" id="bwErr"></div><div class="row2"><span class="lt" id="bwLast" style="font-size:14px;color:var(--muted)"></span><span class="saved" id="bwSaved">Saved ✓</span></div>
+      <details class="hist"><summary id="bwHsum">History</summary><div id="bwList"></div></details><div class="chart" id="bwChart"></div>`;
+    $('#bwHome').appendChild(el);
+    $('#bwIn').addEventListener('change', () => {
+      const val = $('#bwIn').value, p = { v: val === '' ? null : parseFloat(val) };
+      if (LOAD_ERR) return;
+      const d = today(); if (p.v == null) DB.bw[d] = { del: true, ts: Date.now() }; else DB.bw[d] = { raw: n1(p.v), kg: p.v, ts: Date.now() };
+      const ok = persist(); fillBW(); const s = $('#bwSaved'); s.textContent = ok ? (MODE === 'none' ? 'Kept (not saved on device)' : 'Saved ✓') : 'Not saved'; s.classList.add('show'); setTimeout(() => s.classList.remove('show'), 1800);
+      if (currentTab === 'stats') renderStats();
+    });
+    $('#bwList').addEventListener('click', e => { const b = e.target.closest('button[data-del]'); if (!b || LOAD_ERR) return; if (!confirm('Delete body weight for ' + dlabel(b.dataset.del) + '?')) return; DB.bw[b.dataset.del] = { del: true, ts: Date.now() }; persist(); fillBW(); });
+    fillBW();
+  }
+  const bwPts = () => { const b = bwLive(); return sortedDates(b).map(d => ({ d, v: b[d].kg })); };
+  const bwDesc = p => `${dlabel(p.d)} · ${n1(p.v)} kg (${lb(p.v)} lb)`;
+  function fillBW() {
+    const d = today(), cur = bwLive()[d], pts = bwPts(), prev = pts.filter(p => p.d < d).pop();
+    fillSelect($('#bwIn'), range(35, 80, 0.1), v => n1(v) + ' kg', cur ? cur.kg : null, prev ? prev.v : 54, prev ? 'last' : 'about');
+    $('#bwLast').textContent = prev ? `Last: ${n1(prev.v)} kg (${lb(prev.v)} lb) · ${dlabel(prev.d)}` : 'No earlier weigh-in yet.';
+    $('#bwHsum').textContent = `History (${pts.length})`;
+    $('#bwList').innerHTML = pts.length ? pts.slice().reverse().map(p => `<div class="hrow"><span><b>${dlabel(p.d)}</b> · ${n1(p.v)} kg (${lb(p.v)} lb)</span><button class="x" data-del="${p.d}" aria-label="Delete">✕</button></div>`).join('') : '<div class="hrow">Nothing logged yet.</div>';
+    if (pts.length >= 2) mountChart($('#bwChart'), pts, { unit: 'kg', goal: BODY_GOAL_KG, noBars: true }, bwDesc); else $('#bwChart').innerHTML = '';
+  }
+
+  // ---------- stats ----------
+  function renderStats() {
+    const list = $('#statsList'); let h = '';
+    const bp = bwPts();
+    h += `<div class="card"><h4>Body weight</h4><div class="chart" id="st-bw">${bp.length ? '' : '<p class="tapinfo empty">No body weight logged yet.</p>'}</div></div>`;
+    const ids = Object.keys(EX).filter(id => exPoints(id).length);
+    ids.forEach(id => h += `<div class="card"><h4>${esc(EX[id].name)} <span class="zh">${esc(EX[id].zh)}</span></h4><div class="chart" id="st-${id}"></div></div>`);
+    if (!ids.length) h += `<p class="tapinfo empty" style="margin:10px 2px">No exercises logged yet. Charts appear here as soon as you log.</p>`;
+    list.innerHTML = h;
+    if (bp.length) mountChart($('#st-bw'), bp, { unit: 'kg', goal: BODY_GOAL_KG, noBars: true }, bwDesc);
+    ids.forEach(id => mountChart($('#st-' + id), exPoints(id), exChartOpts(EX[id], 3), describeEx(EX[id])));
+  }
+
+  // ---------- tabs ----------
+  let currentTab = null;
+  function showTab(t) {
+    currentTab = t;
+    $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === String(t)));
+    $$('.panel').forEach(p => p.classList.toggle('on', p.dataset.panel === String(t)));
+    if (t === 'stats') renderStats();
+    else { const slot = $(`.panel[data-panel="${t}"] .bwslot`); slot.appendChild($('#bw')); fillBW(); $$(`.panel[data-panel="${t}"] .card[data-ex]`).forEach(c => fillCard(c)); }
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- backup ----------
+  function copyText(txt, msgEl) {
+    const done = ok => { msgEl.textContent = ok ? 'Copied ✓' : 'Select the text and copy it'; msgEl.classList.add('show'); setTimeout(() => msgEl.classList.remove('show'), 2500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(() => done(true), () => fallback());
+    else fallback();
+    function fallback() { const ta = $('#importTxt'); ta.value = txt; ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } done(ok); }
+  }
+  function bindBackup() {
+    $('#exportBtn').onclick = () => copyText(JSON.stringify(DB), $('#exportMsg'));
+    $('#importBtn').onclick = () => {
+      const msg = $('#importMsg'); msg.style.color = '';
+      if (LOAD_ERR) { msg.textContent = 'Reload first — your saved log didn’t load.'; return; }
+      let d; try { d = JSON.parse($('#importTxt').value); if (!d || typeof d.ex !== 'object' || typeof d.bw !== 'object') throw 0; } catch (e) { msg.textContent = 'That doesn’t look like a copied log.'; return; }
+      const n = merge(DB, d);
+      persist(); rerenderAll();
+      msg.style.color = 'var(--good)'; msg.textContent = `Imported ${n} entr${n === 1 ? 'y' : 'ies'}.`;
+    };
+  }
+
+
+  // ---------- permanent save: GitHub (private repo, file log.json) ----------
+  const CFG_KEY = 'fan-gym-sync-v1', FILE = 'log.json';
+  let SYNC = null, SHA = null, SYNC_STATE = 'off', SYNC_ERR = '', LAST_SYNC = null, REMOTE_BAD = false, busy = false, again = false, tmr = null;
+  try { SYNC = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); } catch (e) { SYNC = null; }
+  const b64enc = str => btoa(unescape(encodeURIComponent(str)));
+  const b64dec = b => decodeURIComponent(escape(atob(b.replace(/\s/g, ''))));
+  const validLog = d => d && typeof d === 'object' && d.ex && typeof d.ex === 'object' && d.bw && typeof d.bw === 'object';
+  function stable(o) { if (Array.isArray(o)) return '[' + o.map(stable).join(',') + ']'; if (o && typeof o === 'object') return '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + stable(o[k])).join(',') + '}'; return JSON.stringify(o === undefined ? null : o); }
+  function merge(into, src) { // newest ts wins, per entry; returns number of entries taken from src
+    let n = 0;
+    for (const id in (src.ex || {})) { into.ex[id] = into.ex[id] || {}; for (const day in src.ex[id]) { const a = into.ex[id][day], b = src.ex[id][day]; if (b && (!a || (b.ts || 0) > (a.ts || 0))) { into.ex[id][day] = b; n++; } } }
+    for (const day in (src.bw || {})) { const a = into.bw[day], b = src.bw[day]; if (b && (!a || (b.ts || 0) > (a.ts || 0))) { into.bw[day] = b; n++; } }
+    return n;
+  }
+  function gh(path, opt = {}, cfg = SYNC) {
+    return fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}${path}`, {
+      ...opt, cache: 'no-store',
+      headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + cfg.token, 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {}) } });
+  }
+  function httpMsg(r) {
+    if (r.status === 401) return 'GitHub rejected the token (expired or mistyped). Paste a new token in “Permanent save”.';
+    if (r.status === 403) return 'The token isn’t allowed to write to this repo (it needs Contents: Read and write), or GitHub is rate-limiting — try again later.';
+    if (r.status === 404) return 'Repo not found, or the token can’t see it.';
+    return 'GitHub error ' + r.status + '.';
+  }
+  async function pull(cfg = SYNC) {
+    const r = await gh('/contents/' + FILE, {}, cfg);
+    if (r.status === 404) { SHA = null; return { data: null }; }
+    if (!r.ok) throw new Error(httpMsg(r));
+    const j = await r.json(); SHA = j.sha;
+    let txt;
+    if (j.encoding === 'base64' && j.content) txt = b64dec(j.content);
+    else { const rr = await gh('/contents/' + FILE, { headers: { Accept: 'application/vnd.github.raw+json' } }, cfg); if (!rr.ok) throw new Error(httpMsg(rr)); txt = await rr.text(); }
+    let d; try { d = JSON.parse(txt); } catch (e) { d = null; }
+    if (!validLog(d)) { REMOTE_BAD = true; throw new Error('log.json in GitHub could not be read, so it was not overwritten. Check the file in GitHub.'); }
+    return { data: d };
+  }
+  async function push() {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const body = { message: 'Gym log ' + today(), content: b64enc(JSON.stringify(DB)) }; if (SHA) body.sha = SHA;
+      const r = await gh('/contents/' + FILE, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+      if (r.ok) { const j = await r.json(); SHA = j.content && j.content.sha; return; }
+      if (r.status === 409 || r.status === 422) { const { data } = await pull(); if (data && merge(DB, data)) { localSave(); rerenderAll(); } continue; }
+      throw new Error(httpMsg(r));
+    }
+    throw new Error('GitHub kept changing while saving — will retry.');
+  }
+  function localSave() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { } }
+  function setSync(st, err) { SYNC_STATE = st; SYNC_ERR = err || ''; storeLine(); const m = $('#syncMsg'); if (m) { m.textContent = st === 'error' ? err : st === 'ok' ? 'Connected ✓ — synced ' + LAST_SYNC.toTimeString().slice(0, 5) : st === 'busy' ? 'Syncing…' : ''; m.style.color = st === 'error' ? 'var(--warn)' : 'var(--good)'; } }
+  async function sync() {
+    if (!SYNC || LOAD_ERR || REMOTE_BAD || MODE === 'none') return;
+    if (busy) { again = true; return; }
+    busy = true; setSync('busy');
+    try {
+      const { data } = await pull();
+      if (data && merge(DB, data)) { localSave(); rerenderAll(); }
+      if (!data || stable(data) !== stable(DB)) await push();
+      LAST_SYNC = new Date(); setSync('ok');
+    } catch (e) { setSync('error', navigator.onLine === false ? 'You’re offline. It will sync when you’re back online.' : (e.message || String(e))); }
+    finally { busy = false; if (again) { again = false; sync(); } }
+  }
+  function scheduleSync() { if (!SYNC) return; clearTimeout(tmr); tmr = setTimeout(sync, 2500); }
+  function rerenderAll() { Object.keys(EX).forEach(id => $$(`.card[data-ex="${id}"]`).forEach(c => fillCard(c))); if ($('#bw')) fillBW(); if (currentTab === 'stats') renderStats(); }
+  function bindSync() {
+    const f = $('#syncForm'); if (!f) return;
+    if (SYNC) { $('#ghOwner').value = SYNC.owner; $('#ghRepo').value = SYNC.repo; $('#ghToken').placeholder = 'saved — paste a new one to replace'; }
+    $('#ghConnect').onclick = async () => {
+      const owner = $('#ghOwner').value.trim(), repo = $('#ghRepo').value.trim() || 'gym-log', token = $('#ghToken').value.trim() || (SYNC && SYNC.token);
+      const m = $('#syncMsg'); m.style.color = 'var(--warn)';
+      if (!owner || !token) { m.textContent = 'Fill in your GitHub username and the token.'; return; }
+      if (LOAD_ERR) { m.textContent = 'Reload first — your saved log didn’t load.'; return; }
+      const cfg = { owner, repo, token }; m.style.color = ''; m.textContent = 'Checking…';
+      try {
+        const r = await gh('', {}, cfg); if (!r.ok) throw new Error(httpMsg(r));
+        const info = await r.json();
+        if (!info.private && !confirm('This repo is PUBLIC, so anyone could read your log and body weight. Continue anyway? (Better: make it private.)')) { m.textContent = 'Not connected. Make the repo private, then connect.'; return; }
+        SYNC = cfg; REMOTE_BAD = false; localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); $('#ghToken').value = ''; $('#ghToken').placeholder = 'saved — paste a new one to replace';
+        await sync();
+      } catch (e) { m.style.color = 'var(--warn)'; m.textContent = e.message === 'Failed to fetch' ? 'Couldn’t reach GitHub — check your internet.' : e.message; }
+    };
+    $('#ghDisconnect').onclick = () => { if (!confirm('Stop saving to GitHub on this device? Your log stays on this phone and in GitHub.')) return; localStorage.removeItem(CFG_KEY); SYNC = null; SYNC_STATE = 'off'; storeLine(); $('#syncMsg').textContent = 'Disconnected.'; };
+    $('#ghSyncNow').onclick = () => { REMOTE_BAD = false; sync(); };
+    window.addEventListener('online', () => sync());
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); else if (tmr) { clearTimeout(tmr); sync(); } });
+  }
+
+  // ---------- start ----------
+  load(); storeLine(); loadErrorBanner();
+  buildTabs(); buildPanels(); buildBW(); bindBackup(); bindSync(); storeLine(); sync();
+  window.addEventListener('storage', e => { if (e.key === KEY && !LOAD_ERR) { load(); Object.keys(EX).forEach(id => refreshEx(id)); fillBW(); } });
+  showTab(todayIdx >= 0 ? todayIdx : 0);
+  if (todayIdx < 0) { const p = $('.panel[data-panel="0"] .dayhead'); p.insertAdjacentHTML('afterbegin', `<div class="first" style="margin-bottom:10px;border-left-color:var(--good)">Today is a rest day — showing Monday. A walk counts!</div>`); }
+  window.__gym = { DB: () => DB, parseW, today, KEY, sync, state: () => SYNC_STATE, err: () => SYNC_ERR };
+})();
+
+</script>
+</body>
+</html>
