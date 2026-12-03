@@ -68,6 +68,7 @@ nav.tabs button .dot{position:absolute;top:5px;right:6px;width:7px;height:7px;bo
 .att{display:flex;gap:10px;align-items:center;background:var(--soft);border:2px solid var(--accent);border-radius:12px;padding:8px 10px;margin:10px 0 4px}
 .att .atticon{flex:0 0 84px;background:var(--card);border-radius:8px}.att .atticon svg{display:block;width:84px;height:auto}
 .att b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.att span{display:block;font-weight:700;font-size:16px;line-height:1.3}.att small{display:block;color:var(--muted);font-size:14px}
+.viewlbl{font-size:13px;font-weight:700;color:var(--muted);margin:8px 2px 4px;text-transform:uppercase;letter-spacing:.04em}
 .uses{font-size:14px;margin:10px 0 4px}.uses b{color:var(--muted)}
 .cues{margin:4px 0 8px;padding-left:20px;font-size:15px}.cues li{margin:2px 0}
 .log{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
@@ -283,6 +284,39 @@ const DRAW = (() => {
     const e = fig({ sh: [62, 102], mid: [76, 116], hip: [90, 122], tilt: 25, ...legs, arm: { el: [72, 90], hand: [76, 100] } }) + E.db(76, 97, -25);
     return [b + s, b + e];
   };
+  // half-kneeling, front view, tower on the right
+  function kneelFront(arms, hands, cableFrom, ropeAt) {
+    const body = { head: [80, 34], torsoPoly: [[68, 48], [92, 48], [88, 86], [72, 86]] };
+    const legs = [[[86, 84], [88, 104], [89, 127]], [[74, 84], [66, 102], [66, 127], [60, 129]]];
+    return E.cable(cableFrom, ropeAt) + man({ ...body, far: [legs[0]], near: [legs[1], ...arms] }) + E.rope(ropeAt, hands);
+  }
+  X.cable_chop = () => {
+    const b = E.floor() + E.tower(140, 10, 'L') + E.mat(30, 120);
+    const s = kneelFront([[[90, 51], [102, 40], [110, 28]], [[70, 51], [92, 42], [108, 30]]], [109, 29], [137, 10], [114, 24]) + arrow([118, 40, 100, 96, 58, 104]);
+    const e = kneelFront([[[90, 51], [76, 72], [56, 90]], [[70, 51], [60, 70], [54, 92]]], [55, 91], [137, 10], [60, 86]);
+    return [b + s, b + e];
+  };
+  X.cable_lift = () => {
+    const b = E.floor() + E.tower(140, 122, 'L') + E.mat(30, 120);
+    const s = kneelFront([[[90, 51], [100, 74], [108, 98]], [[70, 51], [86, 76], [106, 100]]], [107, 99], [137, 122], [112, 102]) + arrow([112, 86, 104, 30, 56, 22]);
+    const e = kneelFront([[[90, 51], [72, 40], [54, 28]], [[70, 51], [60, 38], [52, 26]]], [53, 27], [137, 122], [58, 32]);
+    return [b + s, b + e];
+  };
+  X.kb_march = () => {
+    const b = E.floor();
+    const top = { hip: [80, 72], sh: [80, 36], arm: { el: [84, 57], hand: [90, 41] }, arm2: { hand: [72, 74], bend: 1 } };
+    const s = fig({ ...top, leg: { an: [82, 128], bend: -1 }, leg2: { an: [78, 128], bend: -1 } }) + E.kb(96, 47) + arrow([100, 118, 112, 100, 108, 82]);
+    const e = fig({ ...top, leg: { kn: [107, 74], an: [108, 102], fa: 0 }, leg2: { an: [78, 128], bend: -1 } }) + E.kb(96, 47);
+    return [b + s, b + e];
+  };
+  X.shoulder_press = () => {
+    const base = E.floor() + E.stack(2, 20, 18, 112) + `<line class="padl" x1="32" y1="96" x2="27" y2="34"/>` + E.padR(28, 96, 38, 7) + E.ln([46, 103], [46, 132]) + E.ln([20, 132], [80, 132]);
+    const legs = { leg: { kn: [72, 96], an: [76, 128], fa: 0 } };
+    const top = { hip: [44, 94], sh: [42, 58], ...legs };
+    const s = base + fig({ ...top, arm: { el: [50, 72], hand: [54, 50] } }) + E.path('M22 30 Q46 30 54 50', 'lever') + `<line class="grip" x1="49" y1="50" x2="60" y2="50"/>` + arrow([70, 54, 74, 36, 68, 18]);
+    const e = base + fig({ ...top, arm: { hand: [52, 20], bend: 1 } }) + E.path('M22 30 Q40 18 52 20', 'lever') + `<line class="grip" x1="47" y1="20" x2="58" y2="20"/>`;
+    return [s, e];
+  };
   X.assisted_pullup = () => {
     const frame = E.floor() + E.stack(128, 30, 20, 102) + E.ln([116, 6], [116, 132]) + E.ln([116, 16], [88, 16]) + E.ln([100, 132], [132, 132]);
     const grip = `<circle class="grip" cx="94" cy="18" r="4"/>`;
@@ -416,9 +450,22 @@ const DRAW = (() => {
     ankle: `<circle class="pul" cx="45" cy="8" r="5"/><line class="eq" x1="45" y1="13" x2="45" y2="22"/><rect class="grip" x="20" y="24" width="50" height="22" rx="10" style="fill:none;stroke-width:6"/><line class="eqt" x1="26" y1="35" x2="64" y2="35" style="stroke-dasharray:3 3"/>`,
   };
   function attIcon(k) { return ATT[k] ? `<svg viewBox="0 0 90 56" xmlns="http://www.w3.org/2000/svg" role="img">${ATT[k]}</svg>` : ''; }
+  // ---- extra view from above (for moves where the hands are hidden from the side) ----
+  const TOP = {};
+  TOP.pallof = () => {
+    const tower = `<rect class="eqf" x="6" y="52" width="18" height="24" rx="2"/><circle class="pul" cx="27" cy="64" r="4.5"/>`;
+    const feet = `<rect class="f2" style="fill:var(--fig2);stroke:none" x="70" y="96" width="9" height="16" rx="4"/><rect class="f2" style="fill:var(--fig2);stroke:none" x="91" y="96" width="9" height="16" rx="4"/>`;
+    const body = (arms, h) => feet + man({ torso: [[64, 90], [106, 90]], tw: 11, head: [85, 91], hr: 9, near: arms }) +
+      `<rect class="grip" x="${h[0] - 6}" y="${h[1] - 2}" width="12" height="4" rx="2"/><circle class="hd" cx="${h[0] - 4}" cy="${h[1] + 2}" r="3.6"/><circle class="hd" cx="${h[0] + 4}" cy="${h[1] + 2}" r="3.6"/>`;
+    const lbl = `<text x="85" y="134" text-anchor="middle" style="font:600 10px sans-serif;fill:var(--muted)">↑ the way you face</text>`;
+    const s = tower + E.cable([31, 64], [79, 64]) + body([[[64, 90], [56, 74], [81, 66]], [[106, 90], [114, 74], [89, 66]]], [85, 64]) + arrow([104, 62, 108, 46, 102, 30]) + lbl;
+    const e = tower + E.cable([31, 64], [79, 30]) + body([[[64, 90], [81, 32]], [[106, 90], [89, 32]]], [85, 30]) + lbl;
+    return [s, e];
+  };
+  function topPanels(id) { return TOP[id] ? TOP[id]().map(svg) : null; }
   function svg(inner) { return `<svg viewBox="0 0 170 140" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`; }
   function panels(id) { return X[id] ? X[id]().map(svg) : null; }
-  return { panels, attIcon, attKeys: Object.keys(ATT), ids: Object.keys(X) };
+  return { panels, topPanels, attIcon, attKeys: Object.keys(ATT), ids: Object.keys(X) };
 })();
 if (typeof module !== 'undefined') module.exports = DRAW;
 
@@ -426,7 +473,7 @@ if (typeof module !== 'undefined') module.exports = DRAW;
 const EX = {
   hip_thrust: { name: 'Barbell hip thrust', zh: '杠铃臀推', w: 'lb', start: 30, goal: 115, barMin: 45,
     startTxt: 'one 30 lb dumbbell on your hips',
-    uses: 'Flat bench + one dumbbell on your hips until you reach 45 lb; from 45 lb use the Olympic barbell (empty bar = 45 lb) + plates, with a folded mat or towel under the bar',
+    uses: 'Flat bench + one dumbbell on your hips until you reach 45 lb; from 45 lb use the Olympic barbell (empty bar = 45 lb) + plates, with your own towel (or a bar pad) under the bar',
     cues: ['Shoulder blades on the bench edge, feet flat, shins vertical at the top', 'Chin tucked, ribs down', 'Push through your heels and squeeze your glutes for 1 s at the top', 'Do not arch your low back to get higher'],
     caps: ['Back on bench, hips low', 'Hips up, squeeze 1 s'] },
   db_rdl: { name: 'Dumbbell Romanian deadlift', zh: '哑铃罗马尼亚硬拉', w: 'db2', start: 40, goal: 70,
@@ -443,12 +490,30 @@ const EX = {
     caps: ['Arm long, feel stretch', 'Elbow to back pocket'] },
   pallof: { att: 'dhandle', pulley: 'chest', name: 'Pallof press', zh: '抗旋转推', w: 'lb', start: 10, goal: 25,
     uses: 'FTS Glide cable tower: pulley at chest height + D-handle',
-    cues: ['Stand side-on to the tower, feet hip-width', 'Handle at your breastbone, press straight out', 'Hold 2 s; do not let the cable twist you', 'Breathe out as you press, ribs down'],
-    caps: ['Side-on, handle at chest', 'Press out, don’t twist'] },
+    cues: ['Stand side-on to the tower, feet hip-width; both hands hold the one handle', 'Handle at your breastbone, press straight out', 'Hold 2 s; do not let the cable twist you', 'Breathe out as you press, ribs down', 'Do all reps, then turn around so the tower is on your other side and repeat'],
+    caps: ['Side-on, handle at chest', 'Press out, don’t twist'],
+    topCaps: ['Both hands on one handle', 'Press straight out, hold 2 s'] },
   weighted_crunch: { name: 'Dumbbell weighted crunch', zh: '哑铃负重卷腹', w: 'lb', start: 10, goal: 25,
     uses: 'One dumbbell + a mat',
     cues: ['Lie on the mat, knees bent, feet flat', 'Hold one dumbbell on your chest with both hands', 'Curl your ribs toward your hips until your shoulder blades lift off the mat', 'Low back stays down; lower slowly in 2–3 s'],
     caps: ['Lie down, dumbbell on chest', 'Curl shoulders up'] },
+  cable_chop: { att: 'rope', pulley: 'top', name: 'Half-kneeling cable chop', zh: '半跪绳索下劈', w: 'lb', start: 10, goal: 25,
+    uses: 'FTS Glide cable tower: top pulley + rope; a mat under your knee',
+    cues: ['Half-kneel side-on to the tower; the knee nearest the tower is down', 'Hold the rope by your tower-side shoulder, arms long', 'Pull diagonally down across your body to the opposite hip', 'Hips and low back stay still and square — only shoulders and arms turn'],
+    caps: ['Rope high by shoulder', 'Chop down to far hip'] },
+  cable_lift: { att: 'rope', pulley: 'bottom', name: 'Half-kneeling cable lift', zh: '半跪绳索上提', w: 'lb', start: 10, goal: 20,
+    uses: 'FTS Glide cable tower: bottom pulley + rope; a mat under your knee',
+    cues: ['Half-kneel side-on to the tower; the knee nearest the tower is down', 'Start with the rope low by your tower-side hip', 'Lift it diagonally up across your body, past the opposite shoulder', 'Ribs down, hips square; the low back does not twist or arch'],
+    caps: ['Rope low by hip', 'Lift up across body'] },
+  kb_march: { name: 'Kettlebell front-rack march', zh: '单手壶铃前架高抬腿', w: 'kb', unit: 'steps', start: 17.6, goal: 35.3,
+    startTxt: '8 kg bell', goalTxt: '16 kg bell',
+    uses: 'One competition kettlebell',
+    cues: ['Hold the bell at your shoulder, elbow tucked to your ribs, wrist straight', 'Stand tall, shoulders level and down — do not lean away from the bell', 'Slowly lift one knee to hip height, pause 1 s, then the other', 'Count steps per side; switch the bell to the other hand halfway'],
+    caps: ['Bell at shoulder, stand tall', 'Knee up, stay level'] },
+  shoulder_press: { name: 'Machine shoulder press', zh: '坐姿器械推肩', w: 'lb', start: 15, goal: 35,
+    uses: 'Precor shoulder press (machine #42)',
+    cues: ['Set the seat so the handles start at shoulder height', 'Back and head on the pad, ribs down — no arching', 'Press up until arms are almost straight', 'Shoulders stay down away from your ears; lower in 3 s'],
+    caps: ['Handles at shoulders', 'Press up, shoulders down'] },
   assisted_pullup: { name: 'Assisted pull-up', zh: '辅助引体向上', w: 'assist', start: 70, goal: 30,
     uses: 'Precor assisted chin/dip machine (kneel on the pad)',
     cues: ['Kneel on the pad, hands on the angled handles', 'Start hanging with arms straight, shoulders pulled down', 'Pull your chest toward the handles, elbows down to your ribs', 'Lower in 3 s. Less assistance = harder'],
@@ -456,7 +521,7 @@ const EX = {
   cable_kickback: { att: 'ankle', pulley: 'bottom', name: 'Cable glute kickback', zh: '绳索后踢腿', w: 'lb', start: 10, goal: 25,
     uses: 'FTS Glide cable tower: bottom pulley + ankle strap',
     cues: ['Hold the frame, hinge forward a little', 'Kick your heel back and slightly up, knee nearly straight', 'Squeeze the glute; do not swing or arch your back', 'Slow on the way back'],
-    caps: ['Strap on ankle', 'Kick back, squeeze'],
+    caps: ['Strap on ankle', 'Kick back, squeeze'], splitHow: ' (left leg, then right leg)',
     split: ['cable_kickback_l', 'cable_kickback_r'], statsName: 'Cable glute kickback (both legs, before L/R split)' },
   seated_row: { name: 'Seated row machine', zh: '坐姿划船', w: 'lb', start: 50, goal: 80,
     uses: 'Precor seated row (machine #53)',
@@ -489,7 +554,8 @@ const EX = {
   cable_abduction: { att: 'ankle', pulley: 'bottom', name: 'Standing cable hip abduction', zh: '站姿绳索髋外展', w: 'lb', start: 10, goal: 20,
     uses: 'FTS Glide cable tower: bottom pulley + ankle strap',
     cues: ['Stand side-on, strap on the outside ankle', 'Hold the frame, stand tall', 'Sweep the leg out, toes pointing forward', 'Slow back in; do not lean'],
-    caps: ['Strap on outside ankle', 'Sweep leg out'] },
+    caps: ['Strap on outside ankle', 'Sweep leg out'], splitHow: ' (left leg, then right leg)',
+    split: ['cable_abduction_l', 'cable_abduction_r'], statsName: 'Standing cable hip abduction (both legs, before L/R split)' },
   reverse_crunch: { name: 'Reverse crunch on bench', zh: '仰卧举腿卷腹', w: 'none', startTxt: '10 reps', goalTxt: '15 slow reps', goalReps: 15,
     uses: 'Flat bench',
     cues: ['Hold the bench behind your head', 'Knees at 90°, curl your hips up off the bench', 'Lower slowly; do not swing', 'A small range is fine'],
@@ -516,34 +582,43 @@ const EX = {
     cues: ['Hold the bell at your chest by the horns', 'Sit back and down until you lightly touch the bench', 'Knees follow toes, chest tall', 'Stand through your heels. Any knee pain → do cable pull-through instead'],
     caps: ['Bell at chest', 'Sit back to bench'] },
 };
-const WU_LOWER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 2 × 10 glute bridges on a mat';
+const WU_LOWER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 2 × 10 light cable pull-throughs (about half your working weight) to wake up the glutes — standing, no mat';
 const WU_UPPER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 10 band pull-aparts + 10 arm circles each way';
 const DAYS = [
   { key: 'mon', tab: 'Mon', name: 'Monday · Glutes & hamstrings', focus: 'Hip-driven glute work, no deep squats', first: WU_LOWER, blocks: [
     { rest: 75, items: [['hip_thrust', 3, '10'], ['cable_pulldown_1arm', 3, '10 / side']] },
-    { rest: 60, items: [['db_rdl', 3, '10'], ['pallof', 3, '10 / side']] },
-    { rest: 45, items: [['leg_curl', 3, '12'], ['weighted_crunch', 3, '12']] }] },
+    { rest: 60, items: [['db_rdl', 3, '10'], ['chest_press', 3, '10']] },
+    { rest: 45, items: [['leg_curl', 3, '12'], ['cable_chop', 3, '10 / side']] }] },
   { key: 'tue', tab: 'Tue', name: 'Tuesday · Back lines & abs', focus: 'Lats, rear shoulders, posture', first: WU_UPPER, blocks: [
     { rest: 60, items: [['assisted_pullup', 3, '8'], ['cable_kickback', 3, '12 / side']] },
-    { rest: 60, items: [['seated_row', 3, '12'], ['ball_curl', 3, '10']] },
-    { rest: 45, items: [['rear_delt', 3, '15'], ['cable_crunch', 3, '12']] }] },
+    { rest: 60, items: [['seated_row', 3, '12'], ['pull_through', 3, '12']] },
+    { rest: 45, items: [['rear_delt', 3, '15'], ['kb_march', 3, '10 / side']] }] },
   { key: 'wed', tab: 'Wed', name: 'Wednesday · Knee-friendly legs & core', focus: 'Legs without heavy squats', first: WU_LOWER, blocks: [
     { rest: 60, items: [['pull_through', 3, '12'], ['db_row', 3, '10 / side']] },
-    { rest: 45, items: [['step_up', 3, '10 / leg'], ['side_plank', 3, '30 s / side']] },
-    { rest: 45, items: [['cable_abduction', 3, '12 / side'], ['reverse_crunch', 3, '12']] }] },
+    { rest: 45, items: [['step_up', 3, '10 / leg'], ['kb_march', 3, '10 / side']] },
+    { rest: 45, items: [['cable_abduction', 3, '12 / side'], ['cable_lift', 3, '10 / side']] }] },
   { key: 'thu', tab: 'Thu', name: 'Thursday · Upper body shape', focus: 'More back than front, light arms', first: WU_UPPER, blocks: [
     { rest: 60, items: [['chest_press', 3, '10'], ['assisted_pullup', 3, '8']] },
-    { rest: 60, items: [['face_pull', 3, '15'], ['cable_kickback', 3, '12 / side']] },
-    { rest: 45, items: [['pushdown', 3, '12'], ['weighted_crunch', 3, '12']] }] },
+    { rest: 60, items: [['face_pull', 3, '15'], ['shoulder_press', 3, '10']] },
+    { rest: 45, items: [['pushdown', 3, '12'], ['cable_chop', 3, '10 / side']] }] },
   { key: 'fri', tab: 'Fri', name: 'Friday · Glutes & back', focus: 'Second big glute day of the week', first: WU_LOWER, blocks: [
     { rest: 60, items: [['hip_thrust', 3, '12'], ['seated_row', 3, '12']] },
-    { rest: 60, items: [['goblet_squat', 3, '10'], ['cable_pulldown_1arm', 3, '10 / side']] },
+    { rest: 60, items: [['leg_curl', 3, '12'], ['cable_pulldown_1arm', 3, '10 / side']] },
     { rest: 45, items: [['cable_abduction', 3, '15 / side'], ['pallof', 3, '10 / side']] }] },
 ];
 EX.cable_kickback_l = { ...EX.cable_kickback, name: 'Cable glute kickback — left leg', zh: '绳索后踢腿 · 左腿', side: 'Left leg 左腿', legacyFrom: 'cable_kickback', split: null, statsName: null };
 EX.cable_kickback_r = { ...EX.cable_kickback, name: 'Cable glute kickback — right leg', zh: '绳索后踢腿 · 右腿', side: 'Right leg 右腿', legacyFrom: 'cable_kickback', split: null, statsName: null };
 // removed from the plan, kept so old entries still show in Stats
 EX.dead_bug = { name: 'Dead bug (removed from plan)', zh: '死虫', w: 'none', goalReps: 12, retired: true, caps: ['', ''], cues: [], uses: '' };
+EX.cable_abduction_l = { ...EX.cable_abduction, name: 'Standing cable hip abduction — left leg', zh: '站姿绳索髋外展 · 左腿', side: 'Left leg 左腿', legacyFrom: 'cable_abduction', split: null, statsName: null };
+EX.cable_abduction_r = { ...EX.cable_abduction, name: 'Standing cable hip abduction — right leg', zh: '站姿绳索髋外展 · 右腿', side: 'Right leg 右腿', legacyFrom: 'cable_abduction', split: null, statsName: null };
+// removed from the plan (low back), kept so old entries still show in Stats
+['weighted_crunch', 'cable_crunch', 'side_plank', 'reverse_crunch'].forEach(id => { EX[id].retired = true; EX[id].statsName = EX[id].name + ' (removed from plan)'; });
+// briefly split by hand; kept only so any entries made then still show in Stats
+EX.pallof_l = { ...EX.pallof, retired: true, statsName: 'Pallof press — left (old split)' };
+EX.pallof_r = { ...EX.pallof, retired: true, statsName: 'Pallof press — right (old split)' };
+EX.goblet_squat.retired = true; EX.goblet_squat.statsName = EX.goblet_squat.name + ' (removed from plan)';
+EX.ball_curl.retired = true; EX.ball_curl.statsName = EX.ball_curl.name + ' (removed from plan)';
 const ATT_NAMES = { rope: ['Rope', '绳索（两头有疙瘩的三头绳）'], bar: ['Straight bar', '直杆'], vbar: ['V-bar', 'V 形杆（三角拉手）'], dhandle: ['D-handle (one hand)', '单手 D 形拉手'], ankle: ['Ankle strap', '脚踝绑带'] };
 const PULLEY_NAMES = { top: ['Top', '滑轮调到最高'], face: ['Face height', '滑轮调到脸的高度'], chest: ['Chest height', '滑轮调到胸口高度'], bottom: ['Bottom', '滑轮调到最低'] };
 const BODY_GOAL_KG = 52;
@@ -750,7 +825,7 @@ const BODY_GOAL_KG = 52;
   function logHTML(id, sets, reps, title) {
     const ex = EX[id];
     const wLabel = ex.w === 'assist' ? 'Assistance (lb) — lower is better' : ex.w === 'db2' ? 'Dumbbells (pair, lb)' : ex.w === 'kb' ? 'Kettlebell' : 'Weight (lb)';
-    const setLbl = ex.unit === 'sec' ? 'sec' : 'reps';
+    const setLbl = ex.unit === 'sec' ? 'sec' : ex.unit === 'steps' ? 'steps' : 'reps';
     let setsH = ''; for (let k = 0; k < sets; k++) setsH += `<label class="fld">Set ${k + 1} ${setLbl}<select data-k="r${k}"></select></label>`;
     return `<div class="log logu" data-ex="${id}" data-sets="${sets}" data-reps="${esc(reps)}">
         ${title ? `<h5 class="side">${esc(title)}</h5>` : ''}
@@ -773,6 +848,7 @@ const BODY_GOAL_KG = 52;
       <div class="sr">${sets} × ${esc(reps)}</div>
       <div class="sg"><div><b>Start with</b><span>${esc(ss)}</span><small>${esc(ssub)}</small></div><div><b>Goal ~6 months</b><span>${esc(gs)}</span><small>${esc(gsub)}</small></div></div>
       <div class="pics"><figure>${p1}<figcaption><b>Start:</b> ${esc(ex.caps[0])}</figcaption></figure><figure>${p2}<figcaption><b>Finish:</b> ${esc(ex.caps[1])}</figcaption></figure></div>
+      ${(() => { const t = DRAW.topPanels(ex.draw || id); return t ? `<div class="viewlbl">From above 俯视图</div><div class="pics"><figure>${t[0]}<figcaption><b>Start:</b> ${esc(ex.topCaps[0])}</figcaption></figure><figure>${t[1]}<figcaption><b>Finish:</b> ${esc(ex.topCaps[1])}</figcaption></figure></div>` : ''; })()}
       ${ex.att ? `<div class="att"><div class="atticon">${DRAW.attIcon(ex.att)}</div><div><b>Attachment 拉手</b><span>${esc(ATT_NAMES[ex.att][0])} · ${esc(ATT_NAMES[ex.att][1])}</span><small>Pulley: ${esc(PULLEY_NAMES[ex.pulley][0])} · ${esc(PULLEY_NAMES[ex.pulley][1])}</small></div></div>` : ''}
       <div class="uses"><b>Uses:</b> ${esc(ex.uses)}</div>
       <ul class="cues">${ex.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
@@ -788,7 +864,7 @@ const BODY_GOAL_KG = 52;
       d.blocks.forEach((b, bi) => {
         const L = 'ABC'[bi];
         h += `<section class="block"><h3>Block ${L} · Alternate the two · 3 rounds · rest ${b.rest} s</h3>
-          <p class="how">One set of ${L}1${EX[b.items[0][0]].split ? ' (left leg, then right leg)' : ''}, then one set of ${L}2${EX[b.items[1][0]].split ? ' (left leg, then right leg)' : ''}, rest ${b.rest} s. Repeat until you’ve done 3 rounds.</p>`;
+          <p class="how">One set of ${L}1${EX[b.items[0][0]].splitHow || ''}, then one set of ${L}2${EX[b.items[1][0]].splitHow || ''}, rest ${b.rest} s. Repeat until you’ve done 3 rounds.</p>`;
         b.items.forEach((it, ii) => h += cardHTML(d.key, bi, ii, it));
         h += `</section>`;
       });
