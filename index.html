@@ -65,9 +65,14 @@ nav.tabs button .dot{position:absolute;top:5px;right:6px;width:7px;height:7px;bo
 .pics svg{display:block;width:100%;height:auto}
 .pics figcaption{font-size:13px;text-align:center;padding:2px 4px 6px;color:var(--ink)}
 .pics figcaption b{color:var(--muted);font-weight:600}
+.att{display:flex;gap:10px;align-items:center;background:var(--soft);border:2px solid var(--accent);border-radius:12px;padding:8px 10px;margin:10px 0 4px}
+.att .atticon{flex:0 0 84px;background:var(--card);border-radius:8px}.att .atticon svg{display:block;width:84px;height:auto}
+.att b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.att span{display:block;font-weight:700;font-size:16px;line-height:1.3}.att small{display:block;color:var(--muted);font-size:14px}
 .uses{font-size:14px;margin:10px 0 4px}.uses b{color:var(--muted)}
 .cues{margin:4px 0 8px;padding-left:20px;font-size:15px}.cues li{margin:2px 0}
 .log{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.log h5.side{font-size:17px;margin:0 0 6px;color:var(--accent)}
+.logu+.logu{margin-top:14px}
 .log .lt{font-size:14px;color:var(--muted);margin-bottom:8px}
 .log .lt b{color:var(--ink)}
 .fld{display:block;font-size:13px;color:var(--muted);font-weight:600}
@@ -121,8 +126,8 @@ textarea{width:100%;min-height:110px;font:13px/1.3 ui-monospace,Menlo,monospace;
   <h1>Fan’s Gym Plan</h1>
   <div id="store" class="store">Checking where your log is saved…</div>
   <div id="loaderr"></div>
-  <details class="box" id="syncBox"><summary>Permanent save (GitHub)</summary><div class="inner" id="syncForm">
-    <p>Connect once on each phone/computer. After that, every entry is also saved to <b>log.json</b> in your <b>private</b> GitHub repo, so it survives a cleared browser or a new phone, and all your devices share one log.</p>
+  <details class="box" id="syncBox"><summary>Permanent save (GitHub) 永久保存</summary><div class="inner" id="syncForm">
+    <p><b>每个设备、每种打开方式都要连一次</b>（iPhone 上主屏幕图标和 Safari 是分开的）。Connect once on each phone/computer. After that, every entry is also saved to <b>log.json</b> in your <b>private</b> GitHub repo, so it survives a cleared browser or a new phone, and all your devices share one log.</p>
     <label class="fld note">GitHub username<input id="ghOwner" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <label class="fld note" style="margin-top:8px">Private repo name<input id="ghRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gym-log"></label>
     <label class="fld note" style="margin-top:8px">Access token<input id="ghToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
@@ -271,6 +276,13 @@ const DRAW = (() => {
     const e = fig({ sh: [44, 122], hip: [82, 122], arm: { hand: [10, 114], bend: 1 }, arm2: { hand: [49, 84], bend: 1 }, leg: { kn: [82, 94], an: [110, 94], fa: -90 }, leg2: { an: [137, 115], fa: -60 } });
     return [b + s, b + e];
   };
+  X.weighted_crunch = () => {
+    const b = E.floor() + E.mat(6, 164);
+    const legs = { leg: { kn: [112, 100], an: [132, 127], fa: 0 }, leg2: { kn: [115, 101], an: [135, 127], fa: 0 } };
+    const s = fig({ sh: [52, 122], hip: [90, 122], ...legs, arm: { el: [58, 106], hand: [64, 114] } }) + E.db(64, 111, 0) + arrow([40, 104, 42, 86, 60, 84]);
+    const e = fig({ sh: [62, 102], mid: [76, 116], hip: [90, 122], tilt: 25, ...legs, arm: { el: [72, 90], hand: [76, 100] } }) + E.db(76, 97, -25);
+    return [b + s, b + e];
+  };
   X.assisted_pullup = () => {
     const frame = E.floor() + E.stack(128, 30, 20, 102) + E.ln([116, 6], [116, 132]) + E.ln([116, 16], [88, 16]) + E.ln([100, 132], [132, 132]);
     const grip = `<circle class="grip" cx="94" cy="18" r="4"/>`;
@@ -395,17 +407,26 @@ const DRAW = (() => {
     return [b + s, b + e];
   };
 
+  // ---- cable attachment icons (viewBox 0 0 90 56) ----
+  const ATT = {
+    rope: `<circle class="pul" cx="45" cy="8" r="5"/><path class="rope" style="stroke-width:5" d="M45 13 Q44 22 30 42"/><path class="rope" style="stroke-width:5" d="M45 13 Q46 22 60 42"/><circle class="grip" cx="29" cy="45" r="5"/><circle class="grip" cx="61" cy="45" r="5"/>`,
+    bar: `<circle class="pul" cx="45" cy="10" r="5"/><line class="eq" x1="45" y1="15" x2="45" y2="26"/><line class="bar" style="stroke-width:5" x1="8" y1="28" x2="82" y2="28"/><line class="grip" x1="12" y1="28" x2="30" y2="28"/><line class="grip" x1="60" y1="28" x2="78" y2="28"/>`,
+    vbar: `<circle class="pul" cx="45" cy="8" r="5"/><path class="bar" style="stroke-width:5;fill:none;stroke-linejoin:round" d="M45 13 L28 40 L45 46 L62 40 Z"/><line class="grip" x1="24" y1="36" x2="30" y2="46"/><line class="grip" x1="66" y1="36" x2="60" y2="46"/>`,
+    dhandle: `<circle class="pul" cx="45" cy="8" r="5"/><path class="eq" style="stroke-width:4" d="M45 13 L28 30 L28 46 L62 46 L62 30 Z" fill="none" stroke-linejoin="round"/><line class="grip" x1="31" y1="46" x2="59" y2="46"/>`,
+    ankle: `<circle class="pul" cx="45" cy="8" r="5"/><line class="eq" x1="45" y1="13" x2="45" y2="22"/><rect class="grip" x="20" y="24" width="50" height="22" rx="10" style="fill:none;stroke-width:6"/><line class="eqt" x1="26" y1="35" x2="64" y2="35" style="stroke-dasharray:3 3"/>`,
+  };
+  function attIcon(k) { return ATT[k] ? `<svg viewBox="0 0 90 56" xmlns="http://www.w3.org/2000/svg" role="img">${ATT[k]}</svg>` : ''; }
   function svg(inner) { return `<svg viewBox="0 0 170 140" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`; }
   function panels(id) { return X[id] ? X[id]().map(svg) : null; }
-  return { panels, ids: Object.keys(X) };
+  return { panels, attIcon, attKeys: Object.keys(ATT), ids: Object.keys(X) };
 })();
 if (typeof module !== 'undefined') module.exports = DRAW;
 
 // ===== Fan's plan data (weights in lb) =====
 const EX = {
-  hip_thrust: { name: 'Barbell hip thrust', zh: '杠铃臀推', w: 'lb', start: 65, goal: 135,
-    startTxt: 'bar + one 10 lb plate each side',
-    uses: 'Olympic barbell + plates from the power rack, flat bench, a folded mat or towel under the bar',
+  hip_thrust: { name: 'Barbell hip thrust', zh: '杠铃臀推', w: 'lb', start: 30, goal: 115, barMin: 45,
+    startTxt: 'one 30 lb dumbbell on your hips',
+    uses: 'Flat bench + one dumbbell on your hips until you reach 45 lb; from 45 lb use the Olympic barbell (empty bar = 45 lb) + plates, with a folded mat or towel under the bar',
     cues: ['Shoulder blades on the bench edge, feet flat, shins vertical at the top', 'Chin tucked, ribs down', 'Push through your heels and squeeze your glutes for 1 s at the top', 'Do not arch your low back to get higher'],
     caps: ['Back on bench, hips low', 'Hips up, squeeze 1 s'] },
   db_rdl: { name: 'Dumbbell Romanian deadlift', zh: '哑铃罗马尼亚硬拉', w: 'db2', start: 40, goal: 70,
@@ -416,26 +437,27 @@ const EX = {
     uses: 'Precor seated leg curl (machine #52)',
     cues: ['Line your knee up with the machine’s pivot', 'Thigh pad snug on your legs', 'Curl heels down and back, pause 1 s, 3 s up', 'Hips stay on the seat'],
     caps: ['Legs out, pad behind heels', 'Curl heels under seat'] },
-  cable_pulldown_1arm: { name: 'Half-kneeling 1-arm cable pulldown', zh: '单臂跪姿下拉', w: 'lb', start: 15, goal: 30,
+  cable_pulldown_1arm: { att: 'dhandle', pulley: 'top', name: 'Half-kneeling 1-arm cable pulldown', zh: '单臂跪姿下拉', w: 'lb', start: 15, goal: 30,
     uses: 'Precor FTS Glide cable tower: top pulley + one D-handle; a mat under your knee',
     cues: ['Half-kneel; the knee on the working-arm side goes down', 'Start with the arm long and let the shoulder reach up for a stretch', 'Pull your elbow down to your back pocket', 'Shoulder stays away from your ear — this trains the lats, not the upper traps'],
     caps: ['Arm long, feel stretch', 'Elbow to back pocket'] },
-  pallof: { name: 'Pallof press', zh: '抗旋转推', w: 'lb', start: 10, goal: 25,
+  pallof: { att: 'dhandle', pulley: 'chest', name: 'Pallof press', zh: '抗旋转推', w: 'lb', start: 10, goal: 25,
     uses: 'FTS Glide cable tower: pulley at chest height + D-handle',
     cues: ['Stand side-on to the tower, feet hip-width', 'Handle at your breastbone, press straight out', 'Hold 2 s; do not let the cable twist you', 'Breathe out as you press, ribs down'],
     caps: ['Side-on, handle at chest', 'Press out, don’t twist'] },
-  dead_bug: { name: 'Dead bug', zh: '死虫', w: 'none', startTxt: '8 / side, slow', goalTxt: '12 / side, 3 s each', goalReps: 12,
-    uses: 'A mat',
-    cues: ['Low back stays pressed into the mat the whole time', 'Slowly reach the opposite arm and leg out', 'Breathe out as you reach', 'Only go as low as you can keep your back down'],
-    caps: ['Back flat, knees 90°', 'Opposite arm & leg out'] },
+  weighted_crunch: { name: 'Dumbbell weighted crunch', zh: '哑铃负重卷腹', w: 'lb', start: 10, goal: 25,
+    uses: 'One dumbbell + a mat',
+    cues: ['Lie on the mat, knees bent, feet flat', 'Hold one dumbbell on your chest with both hands', 'Curl your ribs toward your hips until your shoulder blades lift off the mat', 'Low back stays down; lower slowly in 2–3 s'],
+    caps: ['Lie down, dumbbell on chest', 'Curl shoulders up'] },
   assisted_pullup: { name: 'Assisted pull-up', zh: '辅助引体向上', w: 'assist', start: 70, goal: 30,
     uses: 'Precor assisted chin/dip machine (kneel on the pad)',
     cues: ['Kneel on the pad, hands on the angled handles', 'Start hanging with arms straight, shoulders pulled down', 'Pull your chest toward the handles, elbows down to your ribs', 'Lower in 3 s. Less assistance = harder'],
     caps: ['Kneel, arms straight', 'Chest up to handles'] },
-  cable_kickback: { name: 'Cable glute kickback', zh: '绳索后踢腿', w: 'lb', start: 10, goal: 25,
+  cable_kickback: { att: 'ankle', pulley: 'bottom', name: 'Cable glute kickback', zh: '绳索后踢腿', w: 'lb', start: 10, goal: 25,
     uses: 'FTS Glide cable tower: bottom pulley + ankle strap',
     cues: ['Hold the frame, hinge forward a little', 'Kick your heel back and slightly up, knee nearly straight', 'Squeeze the glute; do not swing or arch your back', 'Slow on the way back'],
-    caps: ['Strap on ankle', 'Kick back, squeeze'] },
+    caps: ['Strap on ankle', 'Kick back, squeeze'],
+    split: ['cable_kickback_l', 'cable_kickback_r'], statsName: 'Cable glute kickback (both legs, before L/R split)' },
   seated_row: { name: 'Seated row machine', zh: '坐姿划船', w: 'lb', start: 50, goal: 80,
     uses: 'Precor seated row (machine #53)',
     cues: ['Chest on the pad; set the seat so handles are at chest height', 'Pull your elbows back past your ribs', 'Shoulders down — no shrugging', 'Pause 1 s, return slowly'],
@@ -448,7 +470,7 @@ const EX = {
     uses: 'Precor rear delt / pec fly (machine #46) — sit facing the pad',
     cues: ['Sit facing the pad, handles at shoulder height', 'Slight bend in the elbows, open your arms wide', 'Think “shoulders back and down”, never up', 'Light weight, slow'],
     caps: ['Seen from above: arms in front', 'Open wide to a T'] },
-  cable_crunch: { name: 'Kneeling cable crunch', zh: '跪姿绳索卷腹', w: 'lb', start: 30, goal: 50,
+  cable_crunch: { att: 'rope', pulley: 'top', name: 'Kneeling cable crunch', zh: '跪姿绳索卷腹', w: 'lb', start: 30, goal: 50,
     uses: 'FTS Glide cable tower: top pulley + rope; mat under knees',
     cues: ['Kneel facing the tower, rope beside your ears', 'Curl your ribs toward your hips — hips do not move back', 'Breathe out hard at the bottom', 'Arms stay still; abs do the work'],
     caps: ['Kneel, rope by ears', 'Curl ribs to hips'] },
@@ -464,7 +486,7 @@ const EX = {
     uses: 'A mat',
     cues: ['Elbow under shoulder', 'Lift hips so your body is one straight line', 'Too hard? Bend your knees', 'Keep breathing'],
     caps: ['Elbow under shoulder', 'Lift hips, straight line'] },
-  cable_abduction: { name: 'Standing cable hip abduction', zh: '站姿绳索髋外展', w: 'lb', start: 10, goal: 20,
+  cable_abduction: { att: 'ankle', pulley: 'bottom', name: 'Standing cable hip abduction', zh: '站姿绳索髋外展', w: 'lb', start: 10, goal: 20,
     uses: 'FTS Glide cable tower: bottom pulley + ankle strap',
     cues: ['Stand side-on, strap on the outside ankle', 'Hold the frame, stand tall', 'Sweep the leg out, toes pointing forward', 'Slow back in; do not lean'],
     caps: ['Strap on outside ankle', 'Sweep leg out'] },
@@ -476,15 +498,15 @@ const EX = {
     uses: 'Precor converging chest press (machine #44)',
     cues: ['Set the seat so handles are at mid-chest', 'Back and shoulder blades on the pad', 'Press forward, stop just before your elbows lock', 'Take 3 s to come back'],
     caps: ['Back on pad, hands at chest', 'Press forward'] },
-  face_pull: { name: 'Cable face pull', zh: '绳索面拉', w: 'lb', start: 15, goal: 30,
+  face_pull: { att: 'rope', pulley: 'face', name: 'Cable face pull', zh: '绳索面拉', w: 'lb', start: 15, goal: 30,
     uses: 'FTS Glide cable tower: pulley at face height + rope',
     cues: ['Thumbs toward you, arms long', 'Pull the rope toward your ears, elbows wide', 'Shoulders stay down — feel it between your shoulder blades', 'Light and slow'],
     caps: ['Arms long, rope at face', 'Pull to ears, elbows wide'] },
-  pull_through: { name: 'Cable pull-through', zh: '绳索髋伸', w: 'lb', start: 30, goal: 60,
+  pull_through: { att: 'rope', pulley: 'bottom', name: 'Cable pull-through', zh: '绳索髋伸', w: 'lb', start: 30, goal: 60,
     uses: 'FTS Glide cable tower: bottom pulley + rope',
     cues: ['Face away, rope between your legs, walk out 2 steps', 'Hips back, back flat, slight knee bend', 'Snap hips forward and squeeze glutes', 'Arms are just hooks — do not lift with them'],
     caps: ['Face away, hips back', 'Snap hips forward'] },
-  pushdown: { name: 'Rope triceps pushdown', zh: '绳索下压', w: 'lb', start: 15, goal: 30,
+  pushdown: { att: 'rope', pulley: 'top', name: 'Rope triceps pushdown', zh: '绳索下压', w: 'lb', start: 15, goal: 30,
     uses: 'FTS Glide cable tower: top pulley + rope',
     cues: ['Elbows pinned to your sides', 'Push down and split the rope at the bottom', 'Only your forearms move', 'Slow on the way up'],
     caps: ['Elbows pinned', 'Push down, split rope'] },
@@ -500,7 +522,7 @@ const DAYS = [
   { key: 'mon', tab: 'Mon', name: 'Monday · Glutes & hamstrings', focus: 'Hip-driven glute work, no deep squats', first: WU_LOWER, blocks: [
     { rest: 75, items: [['hip_thrust', 3, '10'], ['cable_pulldown_1arm', 3, '10 / side']] },
     { rest: 60, items: [['db_rdl', 3, '10'], ['pallof', 3, '10 / side']] },
-    { rest: 45, items: [['leg_curl', 3, '12'], ['dead_bug', 3, '8 / side']] }] },
+    { rest: 45, items: [['leg_curl', 3, '12'], ['weighted_crunch', 3, '12']] }] },
   { key: 'tue', tab: 'Tue', name: 'Tuesday · Back lines & abs', focus: 'Lats, rear shoulders, posture', first: WU_UPPER, blocks: [
     { rest: 60, items: [['assisted_pullup', 3, '8'], ['cable_kickback', 3, '12 / side']] },
     { rest: 60, items: [['seated_row', 3, '12'], ['ball_curl', 3, '10']] },
@@ -512,12 +534,18 @@ const DAYS = [
   { key: 'thu', tab: 'Thu', name: 'Thursday · Upper body shape', focus: 'More back than front, light arms', first: WU_UPPER, blocks: [
     { rest: 60, items: [['chest_press', 3, '10'], ['assisted_pullup', 3, '8']] },
     { rest: 60, items: [['face_pull', 3, '15'], ['cable_kickback', 3, '12 / side']] },
-    { rest: 45, items: [['pushdown', 3, '12'], ['dead_bug', 3, '8 / side']] }] },
+    { rest: 45, items: [['pushdown', 3, '12'], ['weighted_crunch', 3, '12']] }] },
   { key: 'fri', tab: 'Fri', name: 'Friday · Glutes & back', focus: 'Second big glute day of the week', first: WU_LOWER, blocks: [
     { rest: 60, items: [['hip_thrust', 3, '12'], ['seated_row', 3, '12']] },
     { rest: 60, items: [['goblet_squat', 3, '10'], ['cable_pulldown_1arm', 3, '10 / side']] },
     { rest: 45, items: [['cable_abduction', 3, '15 / side'], ['pallof', 3, '10 / side']] }] },
 ];
+EX.cable_kickback_l = { ...EX.cable_kickback, name: 'Cable glute kickback — left leg', zh: '绳索后踢腿 · 左腿', side: 'Left leg 左腿', legacyFrom: 'cable_kickback', split: null, statsName: null };
+EX.cable_kickback_r = { ...EX.cable_kickback, name: 'Cable glute kickback — right leg', zh: '绳索后踢腿 · 右腿', side: 'Right leg 右腿', legacyFrom: 'cable_kickback', split: null, statsName: null };
+// removed from the plan, kept so old entries still show in Stats
+EX.dead_bug = { name: 'Dead bug (removed from plan)', zh: '死虫', w: 'none', goalReps: 12, retired: true, caps: ['', ''], cues: [], uses: '' };
+const ATT_NAMES = { rope: ['Rope', '绳索（两头有疙瘩的三头绳）'], bar: ['Straight bar', '直杆'], vbar: ['V-bar', 'V 形杆（三角拉手）'], dhandle: ['D-handle (one hand)', '单手 D 形拉手'], ankle: ['Ankle strap', '脚踝绑带'] };
+const PULLEY_NAMES = { top: ['Top', '滑轮调到最高'], face: ['Face height', '滑轮调到脸的高度'], chest: ['Chest height', '滑轮调到胸口高度'], bottom: ['Bottom', '滑轮调到最低'] };
 const BODY_GOAL_KG = 52;
 
 // ===== App: render plan, log, charts, storage =====
@@ -551,20 +579,25 @@ const BODY_GOAL_KG = 52;
   }
   function persist() {
     if (LOAD_ERR || MODE === 'none') return !LOAD_ERR; // 'none' keeps in memory only
-    try { localStorage.setItem(KEY, JSON.stringify(DB)); scheduleSync(); return true; }
+    try { localStorage.setItem(KEY, JSON.stringify(DB)); markDirty(); scheduleSync(); return true; }
     catch (e) { showStore('Could not save just now (' + e.name + '). Your last changes are only in memory.', true); return false; }
   }
-  function showStore(msg, bad) { const el = $('#store'); el.textContent = msg; el.classList.toggle('bad', !!bad); }
+  function showStore(msg, bad, connectBtn) {
+    const el = $('#store'); el.textContent = msg; el.classList.toggle('bad', !!bad);
+    if (connectBtn) { const b = document.createElement('button'); b.className = 'btn fill'; b.style.marginTop = '8px'; b.style.display = 'block'; b.textContent = '现在连接 GitHub';
+      b.onclick = () => { const box = $('#syncBox'); box.open = true; box.scrollIntoView(); }; el.appendChild(b); }
+  }
+  const hm = d => d.toTimeString().slice(0, 5);
   function storeLine() {
-    if (LOAD_ERR) return showStore('Not saving: your saved log could not be read (see below).', true);
-    if (MODE === 'none') return showStore('Can’t save on this device — this browser blocks storage. Entries will be lost when you close the page.', true);
+    if (LOAD_ERR) return showStore('没有保存：这台手机上的记录读不出来（看下面）。', true);
+    if (MODE === 'none') return showStore('这个浏览器不允许保存，关掉页面记录就没了。', true);
     if (SYNC) {
-      const where = `this phone + your private GitHub repo ${SYNC.owner}/${SYNC.repo}`;
-      if (SYNC_STATE === 'error') return showStore(`Saved on this phone only for now. GitHub problem: ${SYNC_ERR}`, true);
-      if (SYNC_STATE === 'busy') return showStore(`Saving to: ${where} · syncing…`);
-      return showStore(`Saving to: ${where}${LAST_SYNC ? ' · last synced ' + LAST_SYNC.toTimeString().slice(0, 5) : ''}`);
+      const where = `GitHub（${SYNC.owner}/${SYNC.repo}）`;
+      if (SYNC_STATE === 'error') return showStore(`⚠ 暂时只存在这台手机上，还没存到 GitHub：${SYNC_ERR}`, true);
+      if (SYNC_STATE === 'busy') return showStore(`正在存到 ${where}…`);
+      return showStore(`✓ 每次输入都会自动存到 ${where}${LAST_SYNC ? ' · 最后同步 ' + hm(LAST_SYNC) : ''}`);
     }
-    showStore('Saving to: this browser on this device only (local storage). Not permanent yet — set up “Permanent save (GitHub)” below.');
+    showStore('⚠ 还没连 GitHub：记录只存在这台手机的这个图标里，不是永久的。', true, true);
   }
   function loadErrorBanner() {
     if (!LOAD_ERR) return;
@@ -599,11 +632,13 @@ const BODY_GOAL_KG = 52;
     if (ex.w === 'kb') return KBS.map(k => Math.round(k / LB2KG * 10) / 10);
     if (id === 'db_row') return DBS.slice();
     if (ex.w === 'assist') return range(0, 150, 5);
-    if (id === 'hip_thrust') return range(45, 255, 5);
+    if (id === 'hip_thrust') return range(20, 255, 5);
     return range(5, Math.max(150, Math.ceil(ex.goal * 2 / 5) * 5), 5);
   }
   function wFmt(ex, v) {
     if (v == null) return '';
+    if (ex.barMin && v < ex.barMin) return `${n1(v)} lb (1 dumbbell)`;
+    if (ex.barMin && v === ex.barMin) return `${n1(v)} lb (empty bar)`;
     if (ex.w === 'db2') return `2 × ${n1(v / 2)} lb`;
     if (ex.w === 'kb') return `${kg(v)} kg (${n1(v)} lb)`;
     if (ex.w === 'assist') return `${n1(v)} lb assist`;
@@ -630,7 +665,12 @@ const BODY_GOAL_KG = 52;
   const exEntries = id => live(DB.ex[id]);
   const bwLive = () => live(DB.bw);
   function sortedDates(obj) { return Object.keys(obj).sort(); }
-  function lastBefore(id, date) { const e = exEntries(id); const ds = sortedDates(e).filter(d => d < date); return ds.length ? { d: ds[ds.length - 1], ...e[ds[ds.length - 1]] } : null; }
+  function lastBefore(id, date) {
+    const e = exEntries(id); const ds = sortedDates(e).filter(d => d < date);
+    if (ds.length) return { d: ds[ds.length - 1], ...e[ds[ds.length - 1]] };
+    const lg = EX[id] && EX[id].legacyFrom; if (lg) { const l = lastBefore(lg, date); if (l) return { ...l, legacy: true }; }
+    return null;
+  }
   const totalReps = e => (e.reps || []).reduce((a, b) => a + (b || 0), 0);
   function wText(ex, e) { return ex.w === 'none' || e.v == null ? '' : wFmt(ex, e.v); }
   function repsText(ex, e) { const r = (e.reps || []).map(x => x == null ? '–' : x).join(', '); return r ? (ex.unit === 'sec' ? r + ' s' : r) : ''; }
@@ -707,29 +747,36 @@ const BODY_GOAL_KG = 52;
     nav.innerHTML = DAYS.map((d, i) => `<button role="tab" data-tab="${i}" aria-selected="false">${d.tab}${i === todayIdx ? '<span class="dot" title="today"></span>' : ''}</button>`).join('') + `<button role="tab" data-tab="stats" aria-selected="false">Stats</button>`;
     nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
   }
-  function cardHTML(dayKey, bi, ii, item) {
-    const [id, sets, reps] = item, ex = EX[id], tag = 'ABC'[bi] + (ii + 1);
-    const [p1, p2] = DRAW.panels(id);
-    const [ss, ssub] = fmtTarget(ex, 'start'), [gs, gsub] = fmtTarget(ex, 'goal');
+  function logHTML(id, sets, reps, title) {
+    const ex = EX[id];
     const wLabel = ex.w === 'assist' ? 'Assistance (lb) — lower is better' : ex.w === 'db2' ? 'Dumbbells (pair, lb)' : ex.w === 'kb' ? 'Kettlebell' : 'Weight (lb)';
     const setLbl = ex.unit === 'sec' ? 'sec' : 'reps';
     let setsH = ''; for (let k = 0; k < sets; k++) setsH += `<label class="fld">Set ${k + 1} ${setLbl}<select data-k="r${k}"></select></label>`;
-    return `<article class="card" data-ex="${id}" data-sets="${sets}" data-reps="${esc(reps)}" id="c-${dayKey}-${id}">
-      <div><span class="tag">${tag}</span><h4>${esc(ex.name)}</h4><span class="zh">${esc(ex.zh)}</span></div>
-      <div class="sr">${sets} × ${esc(reps)}</div>
-      <div class="sg"><div><b>Start with</b><span>${esc(ss)}</span><small>${esc(ssub)}</small></div><div><b>Goal ~6 months</b><span>${esc(gs)}</span><small>${esc(gsub)}</small></div></div>
-      <div class="pics"><figure>${p1}<figcaption><b>Start:</b> ${esc(ex.caps[0])}</figcaption></figure><figure>${p2}<figcaption><b>Finish:</b> ${esc(ex.caps[1])}</figcaption></figure></div>
-      <div class="uses"><b>Uses:</b> ${esc(ex.uses)}</div>
-      <ul class="cues">${ex.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-      <div class="log">
+    return `<div class="log logu" data-ex="${id}" data-sets="${sets}" data-reps="${esc(reps)}">
+        ${title ? `<h5 class="side">${esc(title)}</h5>` : ''}
         <div class="lt" data-k="last"></div>
         ${ex.w === 'none' ? '' : `<label class="fld">${wLabel}<select data-k="w"></select></label>`}
         <div class="sets">${setsH}</div>
         <label class="fld note">Note (optional)<input data-k="note" autocomplete="off" placeholder="anything different today"></label>
-        <div class="row2"><button class="btn" data-k="same">Same as last time</button><span class="saved" data-k="saved">Saved ✓</span></div>
+        <div class="row2"><button class="btn" data-k="same">Same as last time</button><span class="saved" data-k="saved"></span></div>
         <details class="hist"><summary data-k="hsum">History</summary><div data-k="hlist"></div></details>
         <div class="chart" data-k="chart"></div>
-      </div></article>`;
+      </div>`;
+  }
+  function cardHTML(dayKey, bi, ii, item) {
+    const [id, sets, reps] = item, ex = EX[id], tag = 'ABC'[bi] + (ii + 1);
+    const [p1, p2] = DRAW.panels(ex.draw || id);
+    const [ss, ssub] = fmtTarget(ex, 'start'), [gs, gsub] = fmtTarget(ex, 'goal');
+    const logs = ex.split ? ex.split.map(sid => logHTML(sid, sets, reps, EX[sid].side)).join('') : logHTML(id, sets, reps);
+    return `<article class="card" data-card="${id}" id="c-${dayKey}-${id}">
+      <div><span class="tag">${tag}</span><h4>${esc(ex.name)}</h4><span class="zh">${esc(ex.zh)}</span></div>
+      <div class="sr">${sets} × ${esc(reps)}</div>
+      <div class="sg"><div><b>Start with</b><span>${esc(ss)}</span><small>${esc(ssub)}</small></div><div><b>Goal ~6 months</b><span>${esc(gs)}</span><small>${esc(gsub)}</small></div></div>
+      <div class="pics"><figure>${p1}<figcaption><b>Start:</b> ${esc(ex.caps[0])}</figcaption></figure><figure>${p2}<figcaption><b>Finish:</b> ${esc(ex.caps[1])}</figcaption></figure></div>
+      ${ex.att ? `<div class="att"><div class="atticon">${DRAW.attIcon(ex.att)}</div><div><b>Attachment 拉手</b><span>${esc(ATT_NAMES[ex.att][0])} · ${esc(ATT_NAMES[ex.att][1])}</span><small>Pulley: ${esc(PULLEY_NAMES[ex.pulley][0])} · ${esc(PULLEY_NAMES[ex.pulley][1])}</small></div></div>` : ''}
+      <div class="uses"><b>Uses:</b> ${esc(ex.uses)}</div>
+      <ul class="cues">${ex.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      ${logs}</article>`;
   }
   function buildPanels() {
     const main = $('#panels');
@@ -741,7 +788,7 @@ const BODY_GOAL_KG = 52;
       d.blocks.forEach((b, bi) => {
         const L = 'ABC'[bi];
         h += `<section class="block"><h3>Block ${L} · Alternate the two · 3 rounds · rest ${b.rest} s</h3>
-          <p class="how">One set of ${L}1, then one set of ${L}2, rest ${b.rest} s. Repeat until you’ve done 3 rounds.</p>`;
+          <p class="how">One set of ${L}1${EX[b.items[0][0]].split ? ' (left leg, then right leg)' : ''}, then one set of ${L}2${EX[b.items[1][0]].split ? ' (left leg, then right leg)' : ''}, rest ${b.rest} s. Repeat until you’ve done 3 rounds.</p>`;
         b.items.forEach((it, ii) => h += cardHTML(d.key, bi, ii, it));
         h += `</section>`;
       });
@@ -749,7 +796,7 @@ const BODY_GOAL_KG = 52;
     });
     h += `<section class="panel stats" data-panel="stats"><h2>Stats</h2><p class="how" style="margin:0 2px;color:var(--muted);font-size:14px">Line = weight over time · bars = total reps that day · dashed = goal. Tap a day for its numbers.</p><div id="statsList"></div></section>`;
     main.innerHTML = h;
-    $$('.card[data-ex]').forEach(bindCard);
+    $$('.logu').forEach(bindCard);
   }
   function rulesHTML() {
     return `<section class="rules card"><h3>Rules</h3><ul>
@@ -780,9 +827,21 @@ const BODY_GOAL_KG = 52;
     if (empty) DB.ex[id][d] = { del: true, ts: Date.now() }; else DB.ex[id][d] = { raw: r.raw, v: r.v, reps: r.reps, note: r.note, ts: Date.now() };
     const ok = persist();
     refreshEx(id, card);
-    flash(card, ok ? (MODE === 'none' ? 'Kept (not saved on device)' : 'Saved ✓') : 'Not saved', !ok || MODE === 'none');
+    savedStatus($('[data-k=saved]', card), ok);
   }
-  function flash(card, msg, bad) { const s = $('[data-k=saved]', card); s.textContent = msg; s.style.color = bad ? 'var(--warn)' : ''; s.classList.add('show'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('show'), 1800); }
+  function flash(card, msg, bad) { setStatus($('[data-k=saved]', card), msg, bad ? 'bad' : 'ok'); }
+  function setStatus(el, msg, kind) { el.textContent = msg; el.style.color = kind === 'bad' ? 'var(--warn)' : kind === 'wait' ? 'var(--muted)' : 'var(--good)'; el.classList.add('show'); }
+  const PENDING = new Set();
+  function savedStatus(el, ok) {
+    if (!ok) return setStatus(el, '⚠ 没保存', 'bad');
+    if (MODE === 'none') return setStatus(el, '⚠ 没保存（浏览器不允许）', 'bad');
+    if (!SYNC) return setStatus(el, '⚠ 只存在手机上（没连 GitHub）', 'bad');
+    PENDING.add(el); setStatus(el, '已存到手机，正在存到 GitHub…', 'wait');
+  }
+  function resolvePending(ok, err) {
+    PENDING.forEach(el => ok ? setStatus(el, '已存到 GitHub ✓ ' + hm(new Date()), 'ok') : setStatus(el, '⚠ 只存在手机上：' + err, 'bad'));
+    if (ok) PENDING.clear();
+  }
   function bindCard(card) {
     const id = card.dataset.ex;
     $$('input, select', card).forEach(inp => inp.addEventListener('change', () => saveCard(card)));
@@ -793,7 +852,7 @@ const BODY_GOAL_KG = 52;
       DB.ex[id] = DB.ex[id] || {};
       DB.ex[id][today()] = { raw: last.raw || '', v: last.v == null ? null : last.v, reps: Array.from({ length: sets }, (_, k) => (last.reps || [])[k] == null ? null : last.reps[k]), note: cur ? cur.note : '', ts: Date.now() };
       const ok = persist(); refreshEx(id);
-      flash(card, ok ? (MODE === 'none' ? 'Kept (not saved on device)' : 'Saved ✓') : 'Not saved', !ok || MODE === 'none');
+      savedStatus($('[data-k=saved]', card), ok);
     });
     $('[data-k=hlist]', card).addEventListener('click', e => {
       const b = e.target.closest('button[data-del]'); if (!b) return;
@@ -812,7 +871,7 @@ const BODY_GOAL_KG = 52;
     if (wi) { const lv = last && last.v != null ? last.v : null; fillSelect(wi, wValues(id, ex), v => wFmt(ex, v), cur ? cur.v : null, lv != null ? lv : ex.start, lv != null ? 'last' : 'try'); }
     const tgt = parseInt(card.dataset.reps, 10) || null;
     for (let k = 0; k < sets; k++) { const lr = last ? (last.reps || [])[k] : null; const cv = cur ? (cur.reps || [])[k] : null; fillSelect($(`[data-k=r${k}]`, card), repValues(ex), repFmt(ex), cv == null ? null : cv, lr != null ? lr : tgt, lr != null ? 'last' : 'try'); }
-    $('[data-k=last]', card).innerHTML = last ? `Last time · <b>${dlabel(last.d)}</b>: ${esc(entryText(ex, last))}${last.note ? ' · “' + esc(last.note) + '”' : ''}` : 'Last time: none yet — this is your first one.';
+    $('[data-k=last]', card).innerHTML = last ? `Last time${last.legacy ? ' (both legs, before L/R split)' : ''} · <b>${dlabel(last.d)}</b>: ${esc(entryText(ex, last))}${last.note ? ' · “' + esc(last.note) + '”' : ''}` : 'Last time: none yet — this is your first one.';
     $('[data-k=same]', card).disabled = !last;
     // history
     const pts = exPoints(id);
@@ -821,7 +880,7 @@ const BODY_GOAL_KG = 52;
     const ch = $('[data-k=chart]', card);
     if (pts.length >= 2) mountChart(ch, pts, exChartOpts(ex, sets), describeEx(ex)); else ch.innerHTML = '';
   }
-  function refreshEx(id) { $$(`.card[data-ex="${id}"]`).forEach(c => fillCard(c)); if (currentTab === 'stats') renderStats(); }
+  function refreshEx(id) { $$(`.logu[data-ex="${id}"]`).forEach(c => fillCard(c)); if (currentTab === 'stats') renderStats(); }
 
   // ---------- body weight ----------
   function buildBW() {
@@ -829,14 +888,14 @@ const BODY_GOAL_KG = 52;
     el.className = 'card bw'; el.id = 'bw';
     el.innerHTML = `<h4>Body weight</h4><div class="lt" style="font-size:14px;color:var(--muted);margin:4px 0 8px">Once a day, same time (e.g. morning, after the bathroom). Same box on every day.</div>
       <div class="bwrow"><label class="fld">Body weight (kg)<select id="bwIn"></select></label></div>
-      <div class="err" id="bwErr"></div><div class="row2"><span class="lt" id="bwLast" style="font-size:14px;color:var(--muted)"></span><span class="saved" id="bwSaved">Saved ✓</span></div>
+      <div class="err" id="bwErr"></div><div class="row2"><span class="lt" id="bwLast" style="font-size:14px;color:var(--muted)"></span><span class="saved" id="bwSaved"></span></div>
       <details class="hist"><summary id="bwHsum">History</summary><div id="bwList"></div></details><div class="chart" id="bwChart"></div>`;
     $('#bwHome').appendChild(el);
     $('#bwIn').addEventListener('change', () => {
       const val = $('#bwIn').value, p = { v: val === '' ? null : parseFloat(val) };
       if (LOAD_ERR) return;
       const d = today(); if (p.v == null) DB.bw[d] = { del: true, ts: Date.now() }; else DB.bw[d] = { raw: n1(p.v), kg: p.v, ts: Date.now() };
-      const ok = persist(); fillBW(); const s = $('#bwSaved'); s.textContent = ok ? (MODE === 'none' ? 'Kept (not saved on device)' : 'Saved ✓') : 'Not saved'; s.classList.add('show'); setTimeout(() => s.classList.remove('show'), 1800);
+      const ok = persist(); fillBW(); savedStatus($('#bwSaved'), ok);
       if (currentTab === 'stats') renderStats();
     });
     $('#bwList').addEventListener('click', e => { const b = e.target.closest('button[data-del]'); if (!b || LOAD_ERR) return; if (!confirm('Delete body weight for ' + dlabel(b.dataset.del) + '?')) return; DB.bw[b.dataset.del] = { del: true, ts: Date.now() }; persist(); fillBW(); });
@@ -859,7 +918,7 @@ const BODY_GOAL_KG = 52;
     const bp = bwPts();
     h += `<div class="card"><h4>Body weight</h4><div class="chart" id="st-bw">${bp.length ? '' : '<p class="tapinfo empty">No body weight logged yet.</p>'}</div></div>`;
     const ids = Object.keys(EX).filter(id => exPoints(id).length);
-    ids.forEach(id => h += `<div class="card"><h4>${esc(EX[id].name)} <span class="zh">${esc(EX[id].zh)}</span></h4><div class="chart" id="st-${id}"></div></div>`);
+    ids.forEach(id => h += `<div class="card"><h4>${esc(EX[id].statsName || EX[id].name)} <span class="zh">${esc(EX[id].zh)}</span></h4><div class="chart" id="st-${id}"></div></div>`);
     if (!ids.length) h += `<p class="tapinfo empty" style="margin:10px 2px">No exercises logged yet. Charts appear here as soon as you log.</p>`;
     list.innerHTML = h;
     if (bp.length) mountChart($('#st-bw'), bp, { unit: 'kg', goal: BODY_GOAL_KG, noBars: true }, bwDesc);
@@ -873,7 +932,7 @@ const BODY_GOAL_KG = 52;
     $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === String(t)));
     $$('.panel').forEach(p => p.classList.toggle('on', p.dataset.panel === String(t)));
     if (t === 'stats') renderStats();
-    else { const slot = $(`.panel[data-panel="${t}"] .bwslot`); slot.appendChild($('#bw')); fillBW(); $$(`.panel[data-panel="${t}"] .card[data-ex]`).forEach(c => fillCard(c)); }
+    else { const slot = $(`.panel[data-panel="${t}"] .bwslot`); slot.appendChild($('#bw')); fillBW(); $$(`.panel[data-panel="${t}"] .logu`).forEach(c => fillCard(c)); }
     window.scrollTo(0, 0);
   }
 
@@ -936,30 +995,51 @@ const BODY_GOAL_KG = 52;
   }
   async function push() {
     for (let attempt = 0; attempt < 3; attempt++) {
-      const body = { message: 'Gym log ' + today(), content: b64enc(JSON.stringify(DB)) }; if (SHA) body.sha = SHA;
-      const r = await gh('/contents/' + FILE, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+      const body = { message: 'Gym log ' + today(), content: b64enc(prettyLog(DB)) }; if (SHA) body.sha = SHA;
+      const bodyStr = JSON.stringify(body);
+      const r = await gh('/contents/' + FILE, { method: 'PUT', body: bodyStr, keepalive: bodyStr.length < 60000, headers: { 'Content-Type': 'application/json' } });
       if (r.ok) { const j = await r.json(); SHA = j.content && j.content.sha; return; }
       if (r.status === 409 || r.status === 422) { const { data } = await pull(); if (data && merge(DB, data)) { localSave(); rerenderAll(); } continue; }
       throw new Error(httpMsg(r));
     }
     throw new Error('GitHub kept changing while saving — will retry.');
   }
+  function prettyLog(db) {
+    const block = (obj, ind) => { const ks = Object.keys(obj).sort(); return ks.map((k, i) => ind + JSON.stringify(k) + ':' + JSON.stringify(obj[k]) + (i < ks.length - 1 ? ',' : '')).join('\n'); };
+    const ids = Object.keys(db.ex).sort();
+    const ex = ids.map((id, i) => ' ' + JSON.stringify(id) + ':{\n' + block(db.ex[id], '  ') + '\n }' + (i < ids.length - 1 ? ',' : '')).join('\n');
+    return '{"v":' + JSON.stringify(db.v || 1) + ',\n"ex":{\n' + ex + '\n},\n"bw":{\n' + block(db.bw, ' ') + '\n}}\n';
+  }
   function localSave() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { } }
-  function setSync(st, err) { SYNC_STATE = st; SYNC_ERR = err || ''; storeLine(); const m = $('#syncMsg'); if (m) { m.textContent = st === 'error' ? err : st === 'ok' ? 'Connected ✓ — synced ' + LAST_SYNC.toTimeString().slice(0, 5) : st === 'busy' ? 'Syncing…' : ''; m.style.color = st === 'error' ? 'var(--warn)' : 'var(--good)'; } }
+  const DIRTY_KEY = 'fan-gym-dirty-v1';
+  let DIRTY = false; try { DIRTY = localStorage.getItem(DIRTY_KEY) === '1'; } catch (e) { }
+  function markDirty() { DIRTY = true; try { localStorage.setItem(DIRTY_KEY, '1'); } catch (e) { } }
+  function clearDirty() { DIRTY = false; try { localStorage.removeItem(DIRTY_KEY); } catch (e) { } }
+  function setSync(st, err) {
+    SYNC_STATE = st; SYNC_ERR = err || ''; storeLine();
+    const m = $('#syncMsg'); if (m) { m.textContent = st === 'error' ? '⚠ ' + err : st === 'ok' ? '已连接 ✓ 最后同步 ' + hm(LAST_SYNC) : st === 'busy' ? '正在同步…' : ''; m.style.color = st === 'error' ? 'var(--warn)' : 'var(--good)'; }
+  }
+  let needPull = true;
   async function sync() {
     if (!SYNC || LOAD_ERR || REMOTE_BAD || MODE === 'none') return;
     if (busy) { again = true; return; }
     busy = true; setSync('busy');
     try {
-      const { data } = await pull();
-      if (data && merge(DB, data)) { localSave(); rerenderAll(); }
-      if (!data || stable(data) !== stable(DB)) await push();
-      LAST_SYNC = new Date(); setSync('ok');
-    } catch (e) { setSync('error', navigator.onLine === false ? 'You’re offline. It will sync when you’re back online.' : (e.message || String(e))); }
+      if (needPull || SHA == null) {
+        const { data } = await pull();
+        if (data && merge(DB, data)) { localSave(); rerenderAll(); }
+        if (!data || stable(data) !== stable(DB)) await push();
+        needPull = false;
+      } else if (DIRTY) await push();
+      clearDirty(); LAST_SYNC = new Date(); setSync('ok'); resolvePending(true);
+    } catch (e) {
+      const msg = navigator.onLine === false || e.message === 'Failed to fetch' || e.name === 'TypeError' ? '现在没网，有网后会自动补传。' : (e.message || String(e));
+      setSync('error', msg); resolvePending(false, msg);
+    }
     finally { busy = false; if (again) { again = false; sync(); } }
   }
-  function scheduleSync() { if (!SYNC) return; clearTimeout(tmr); tmr = setTimeout(sync, 2500); }
-  function rerenderAll() { Object.keys(EX).forEach(id => $$(`.card[data-ex="${id}"]`).forEach(c => fillCard(c))); if ($('#bw')) fillBW(); if (currentTab === 'stats') renderStats(); }
+  function scheduleSync() { if (!SYNC) return; clearTimeout(tmr); tmr = setTimeout(sync, 700); }
+  function rerenderAll() { $$('.logu').forEach(c => fillCard(c)); if ($('#bw')) fillBW(); if (currentTab === 'stats') renderStats(); }
   function bindSync() {
     const f = $('#syncForm'); if (!f) return;
     if (SYNC) { $('#ghOwner').value = SYNC.owner; $('#ghRepo').value = SYNC.repo; $('#ghToken').placeholder = 'saved — paste a new one to replace'; }
@@ -973,14 +1053,15 @@ const BODY_GOAL_KG = 52;
         const r = await gh('', {}, cfg); if (!r.ok) throw new Error(httpMsg(r));
         const info = await r.json();
         if (!info.private && !confirm('This repo is PUBLIC, so anyone could read your log and body weight. Continue anyway? (Better: make it private.)')) { m.textContent = 'Not connected. Make the repo private, then connect.'; return; }
-        SYNC = cfg; REMOTE_BAD = false; localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); $('#ghToken').value = ''; $('#ghToken').placeholder = 'saved — paste a new one to replace';
+        SYNC = cfg; REMOTE_BAD = false; needPull = true; markDirty(); localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); $('#ghToken').value = ''; $('#ghToken').placeholder = 'saved — paste a new one to replace';
         await sync();
       } catch (e) { m.style.color = 'var(--warn)'; m.textContent = e.message === 'Failed to fetch' ? 'Couldn’t reach GitHub — check your internet.' : e.message; }
     };
-    $('#ghDisconnect').onclick = () => { if (!confirm('Stop saving to GitHub on this device? Your log stays on this phone and in GitHub.')) return; localStorage.removeItem(CFG_KEY); SYNC = null; SYNC_STATE = 'off'; storeLine(); $('#syncMsg').textContent = 'Disconnected.'; };
-    $('#ghSyncNow').onclick = () => { REMOTE_BAD = false; sync(); };
-    window.addEventListener('online', () => sync());
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); else if (tmr) { clearTimeout(tmr); sync(); } });
+    $('#ghDisconnect').onclick = () => { if (!confirm('Stop saving to GitHub on this device? Your log stays on this phone and in GitHub.')) return; localStorage.removeItem(CFG_KEY); SYNC = null; SYNC_STATE = 'off'; storeLine(); $('#syncMsg').textContent = '已断开。'; };
+    $('#ghSyncNow').onclick = () => { REMOTE_BAD = false; needPull = true; sync(); };
+    window.addEventListener('online', () => { needPull = true; sync(); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { needPull = true; sync(); } else if (DIRTY) { clearTimeout(tmr); sync(); } });
+    window.addEventListener('pagehide', () => { if (DIRTY) { clearTimeout(tmr); sync(); } });
   }
 
   // ---------- start ----------
