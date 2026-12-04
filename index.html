@@ -36,8 +36,11 @@ details.box>summary::after{content:"＋";color:var(--muted)}
 details.box[open]>summary::after{content:"－"}
 details.box .inner{padding:0 14px 14px;font-size:15px}
 details.box ol{margin:4px 0 10px;padding-left:22px}
-nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
-nav.tabs button{min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 16px/1 inherit;font-family:inherit;padding:0 2px;position:relative}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:8px 0;border-bottom:1px solid var(--line)}
+nav.tabs button{min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 14px/1 inherit;font-family:inherit;padding:0 1px;position:relative}
+nav.tabs button.opt{border-style:dashed;border-width:2px;color:var(--muted)}
+nav.tabs button.opt[aria-selected=true]{color:var(--accent-ink)}
+.optbadge{display:inline-block;margin:8px 0 0;padding:4px 10px;border-radius:999px;border:2px dashed var(--accent);color:var(--accent);font-weight:700;font-size:14px}
 nav.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 nav.tabs button .dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--good)}
 .panel{display:none}.panel.on{display:block}
@@ -317,6 +320,14 @@ const DRAW = (() => {
     const e = base + fig({ ...top, arm: { hand: [52, 20], bend: 1 } }) + E.path('M22 30 Q40 18 52 20', 'lever') + `<line class="grip" x1="47" y1="20" x2="58" y2="20"/>`;
     return [s, e];
   };
+  X.cable_curl = () => {
+    const b = E.floor() + E.tower(146, 124, 'L');
+    const legs = { leg: { an: [82, 128], bend: -1 }, leg2: { an: [76, 128], bend: -1 } };
+    const barAt = h => `<line class="bar" style="stroke-width:5" x1="${h[0] - 6}" y1="${h[1] + 4}" x2="${h[0] + 7}" y2="${h[1] - 5}"/><circle class="grip" cx="${h[0]}" cy="${h[1]}" r="2.5"/>`;
+    const s = E.cable([143, 124], [87, 75]) + fig({ hip: [80, 72], sh: [79, 36], ...legs, arm: { el: [81, 56], hand: [86, 74] } }) + barAt([86, 74]) + arrow([102, 80, 108, 56, 96, 38]);
+    const e = E.cable([143, 124], [88, 38]) + fig({ hip: [80, 72], sh: [79, 36], ...legs, arm: { el: [81, 56], hand: [87, 38] } }) + barAt([87, 38]);
+    return [b + s, b + e];
+  };
   X.assisted_pullup = () => {
     const frame = E.floor() + E.stack(128, 30, 20, 102) + E.ln([116, 6], [116, 132]) + E.ln([116, 16], [88, 16]) + E.ln([100, 132], [132, 132]);
     const grip = `<circle class="grip" cx="94" cy="18" r="4"/>`;
@@ -514,6 +525,10 @@ const EX = {
     uses: 'Precor shoulder press (machine #42)',
     cues: ['Set the seat so the handles start at shoulder height', 'Back and head on the pad, ribs down — no arching', 'Press up until arms are almost straight', 'Shoulders stay down away from your ears; lower in 3 s'],
     caps: ['Handles at shoulders', 'Press up, shoulders down'] },
+  cable_curl: { att: 'bar', pulley: 'bottom', name: 'Cable biceps curl', zh: '绳索弯举', w: 'lb', start: 15, goal: 30,
+    uses: 'FTS Glide cable tower: bottom pulley + short straight bar',
+    cues: ['Stand facing the tower, one small step back', 'Elbows pinned to your sides', 'Curl the bar up to your chest, palms up', 'Lower slowly in 3 s; do not swing your body'],
+    caps: ['Arms down, elbows at sides', 'Curl bar to chest'] },
   assisted_pullup: { name: 'Assisted pull-up', zh: '辅助引体向上', w: 'assist', start: 70, goal: 30,
     uses: 'Precor assisted chin/dip machine (kneel on the pad)',
     cues: ['Kneel on the pad, hands on the angled handles', 'Start hanging with arms straight, shoulders pulled down', 'Pull your chest toward the handles, elbows down to your ribs', 'Lower in 3 s. Less assistance = harder'],
@@ -605,6 +620,14 @@ const DAYS = [
     { rest: 60, items: [['hip_thrust', 3, '12'], ['seated_row', 3, '12']] },
     { rest: 60, items: [['leg_curl', 3, '12'], ['cable_pulldown_1arm', 3, '10 / side']] },
     { rest: 45, items: [['cable_abduction', 3, '15 / side'], ['pallof', 3, '10 / side']] }] },
+  { key: 'sat', tab: 'Sat', optional: true, name: 'Saturday · Optional extra', focus: 'Back, arms & a longer walk — skip it if you’re busy or tired',
+    first: 'Incline walk 3.0 mph · 12–15% · 6 min', note: 'Optional. The Mon–Fri plan is already complete; this just adds a little upper-body work and fat-burning walking. If you have time after the two blocks, walk another 15–20 min. No glute or leg work here, so Monday stays fresh.', blocks: [
+    { rest: 60, items: [['db_row', 3, '10 / side'], ['face_pull', 3, '15']] },
+    { rest: 45, items: [['cable_curl', 3, '12'], ['pushdown', 3, '12']] }] },
+  { key: 'sun', tab: 'Sun', optional: true, name: 'Sunday · Optional easy day', focus: 'Long easy walk + posture & core — skip it if you’re busy or tired',
+    first: 'Incline walk 3.0 mph · 10–12% · 20–30 min, easy pace (you can still talk)', note: 'Optional and easy — leave 1–2 reps in the tank on every set. Monday is a big glute day, so nothing heavy for the legs today.', blocks: [
+    { rest: 45, items: [['rear_delt', 3, '15'], ['pallof', 3, '10 / side']] },
+    { rest: 45, items: [['chest_press', 3, '12'], ['cable_lift', 3, '10 / side']] }] },
 ];
 EX.cable_kickback_l = { ...EX.cable_kickback, name: 'Cable glute kickback — left leg', zh: '绳索后踢腿 · 左腿', side: 'Left leg 左腿', legacyFrom: 'cable_kickback', split: null, statsName: null };
 EX.cable_kickback_r = { ...EX.cable_kickback, name: 'Cable glute kickback — right leg', zh: '绳索后踢腿 · 右腿', side: 'Right leg 右腿', legacyFrom: 'cable_kickback', split: null, statsName: null };
@@ -816,10 +839,10 @@ const BODY_GOAL_KG = 52;
   const describeEx = ex => p => `${dlabel(p.d)} · ${entryText(ex, p.e)}${p.r ? ` · total ${p.r}${ex.unit === 'sec' ? ' s' : ''}` : ''}${p.e.note ? ' · “' + p.e.note + '”' : ''}`;
 
   // ---------- build UI ----------
-  const todayIdx = (() => { const g = new Date().getDay(); return g >= 1 && g <= 5 ? g - 1 : -1; })();
+  const todayIdx = (() => { const g = new Date().getDay(); return g === 0 ? 6 : g - 1; })(); // Mon=0 … Sun=6
   function buildTabs() {
     const nav = $('#tabs');
-    nav.innerHTML = DAYS.map((d, i) => `<button role="tab" data-tab="${i}" aria-selected="false">${d.tab}${i === todayIdx ? '<span class="dot" title="today"></span>' : ''}</button>`).join('') + `<button role="tab" data-tab="stats" aria-selected="false">Stats</button>`;
+    nav.innerHTML = DAYS.map((d, i) => `<button role="tab" data-tab="${i}" aria-selected="false"${d.optional ? ' class="opt"' : ''}>${d.tab}${i === todayIdx ? '<span class="dot" title="today"></span>' : ''}</button>`).join('') + `<button role="tab" data-tab="stats" aria-selected="false">Stats</button>`;
     nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
   }
   function logHTML(id, sets, reps, title) {
@@ -860,7 +883,8 @@ const BODY_GOAL_KG = 52;
     DAYS.forEach((d, di) => {
       h += `<section class="panel" data-panel="${di}"><div class="dayhead"><h2>${esc(d.name)}</h2><div class="focus">${esc(d.focus)}</div>
         <div class="first"><b>First:</b> ${esc(d.first)}</div>
-        <div class="restnote">About 38 min total. Spare minutes? Finish with more incline walking.</div></div>`;
+        ${d.optional ? '<div class="optbadge">Optional 可选加练</div>' : ''}
+        <div class="restnote">${esc(d.note || 'About 38 min total. Spare minutes? Finish with more incline walking.')}</div></div>`;
       d.blocks.forEach((b, bi) => {
         const L = 'ABC'[bi];
         h += `<section class="block"><h3>Block ${L} · Alternate the two · 3 rounds · rest ${b.rest} s</h3>
@@ -1144,8 +1168,7 @@ const BODY_GOAL_KG = 52;
   load(); storeLine(); loadErrorBanner();
   buildTabs(); buildPanels(); buildBW(); bindBackup(); bindSync(); storeLine(); sync();
   window.addEventListener('storage', e => { if (e.key === KEY && !LOAD_ERR) { load(); Object.keys(EX).forEach(id => refreshEx(id)); fillBW(); } });
-  showTab(todayIdx >= 0 ? todayIdx : 0);
-  if (todayIdx < 0) { const p = $('.panel[data-panel="0"] .dayhead'); p.insertAdjacentHTML('afterbegin', `<div class="first" style="margin-bottom:10px;border-left-color:var(--good)">Today is a rest day — showing Monday. A walk counts!</div>`); }
+  showTab(todayIdx);
   window.__gym = { DB: () => DB, parseW, today, KEY, sync, state: () => SYNC_STATE, err: () => SYNC_ERR };
 })();
 
