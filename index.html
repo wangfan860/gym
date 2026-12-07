@@ -245,6 +245,12 @@ const DRAW = (() => {
     const e = fig({ sh: [50, 86], hip: [88, 86], tilt: 20, leg: { an: [120, 128], bend: -1 }, leg2: { an: [114, 128], bend: -1 }, arm: { hand: [86, 78], bend: -1 } }) + E.barbell(88, 75);
     return [b + s, b + e];
   };
+  X.sl_hip_thrust = () => {
+    const b = E.floor() + E.bench(4, 52, 90);
+    const s = fig({ sh: [50, 86], hip: [80, 112], tilt: 30, leg: { an: [118, 128], bend: -1 }, leg2: { kn: [96, 86], an: [122, 92], fa: -60 }, arm: { hand: [80, 104], bend: -1 } }) + E.db(80, 103) + arrow([104, 112, 110, 96, 104, 80]);
+    const e = fig({ sh: [50, 86], hip: [88, 86], tilt: 20, leg: { an: [118, 128], bend: -1 }, leg2: { kn: [106, 62], an: [130, 70], fa: -60 }, arm: { hand: [86, 80], bend: -1 } }) + E.db(87, 79);
+    return [b + s, b + e];
+  };
   X.db_rdl = () => {
     const b = E.floor();
     const s = fig({ hip: [82, 73], sh: [82, 37], leg: { an: [84, 128], bend: -1 }, leg2: { an: [80, 128], bend: -1 }, arm: { hand: [85, 74], bend: 1 }, arm2: { hand: [81, 74], bend: 1 } }) + E.db(85, 75) + arrow([74, 62, 64, 58, 54, 66]);
@@ -498,7 +504,7 @@ const EX = {
   cable_pulldown_1arm: { att: 'dhandle', pulley: 'top', name: 'Half-kneeling 1-arm cable pulldown', zh: '单臂跪姿下拉', w: 'lb', start: 15, goal: 30,
     uses: 'Precor FTS Glide cable tower: top pulley + one D-handle; a mat under your knee',
     cues: ['Half-kneel; the knee on the working-arm side goes down', 'Start with the arm long and let the shoulder reach up for a stretch', 'Pull your elbow down to your back pocket', 'Shoulder stays away from your ear — this trains the lats, not the upper traps'],
-    caps: ['Arm long, feel stretch', 'Elbow to back pocket'] },
+    caps: ['Arm long, feel stretch', 'Elbow to back pocket'], split: ['cable_pulldown_1arm_l', 'cable_pulldown_1arm_r'], splitHow: ' (left arm, then right arm)', statsName: 'Half-kneeling 1-arm cable pulldown (before L/R split)' },
   pallof: { att: 'dhandle', pulley: 'chest', name: 'Pallof press', zh: '抗旋转推', w: 'lb', start: 10, goal: 25,
     uses: 'FTS Glide cable tower: pulley at chest height + D-handle',
     cues: ['Stand side-on to the tower, feet hip-width; both hands hold the one handle', 'Handle at your breastbone, press straight out', 'Hold 2 s; do not let the cable twist you', 'Breathe out as you press, ribs down', 'Do all reps, then turn around so the tower is on your other side and repeat'],
@@ -511,11 +517,11 @@ const EX = {
   cable_chop: { att: 'rope', pulley: 'top', name: 'Half-kneeling cable chop', zh: '半跪绳索下劈', w: 'lb', start: 10, goal: 25,
     uses: 'FTS Glide cable tower: top pulley + rope; a mat under your knee',
     cues: ['Half-kneel side-on to the tower; the knee nearest the tower is down', 'Hold the rope by your tower-side shoulder, arms long', 'Pull diagonally down across your body to the opposite hip', 'Hips and low back stay still and square — only shoulders and arms turn'],
-    caps: ['Rope high by shoulder', 'Chop down to far hip'] },
+    caps: ['Rope high by shoulder', 'Chop down to far hip'], split: ['cable_chop_l', 'cable_chop_r'], splitHow: ' (tower on your left, then on your right)', statsName: 'Half-kneeling cable chop (before L/R split)' },
   cable_lift: { att: 'rope', pulley: 'bottom', name: 'Half-kneeling cable lift', zh: '半跪绳索上提', w: 'lb', start: 10, goal: 20,
     uses: 'FTS Glide cable tower: bottom pulley + rope; a mat under your knee',
     cues: ['Half-kneel side-on to the tower; the knee nearest the tower is down', 'Start with the rope low by your tower-side hip', 'Lift it diagonally up across your body, past the opposite shoulder', 'Ribs down, hips square; the low back does not twist or arch'],
-    caps: ['Rope low by hip', 'Lift up across body'] },
+    caps: ['Rope low by hip', 'Lift up across body'], split: ['cable_lift_l', 'cable_lift_r'], splitHow: ' (tower on your left, then on your right)', statsName: 'Half-kneeling cable lift (before L/R split)' },
   kb_march: { name: 'Kettlebell front-rack march', zh: '单手壶铃前架高抬腿', w: 'kb', unit: 'steps', start: 17.6, goal: 35.3,
     startTxt: '8 kg bell', goalTxt: '16 kg bell',
     uses: 'One competition kettlebell',
@@ -529,6 +535,11 @@ const EX = {
     uses: 'FTS Glide cable tower: bottom pulley + short straight bar',
     cues: ['Stand facing the tower, one small step back', 'Elbows pinned to your sides', 'Curl the bar up to your chest, palms up', 'Lower slowly in 3 s; do not swing your body'],
     caps: ['Arms down, elbows at sides', 'Curl bar to chest'] },
+  sl_hip_thrust: { name: 'Single-leg dumbbell hip thrust', zh: '单腿哑铃臀推', w: 'lb', start: 10, goal: 30,
+    uses: 'Flat bench + one dumbbell (your own towel under it if you like)',
+    cues: ['Upper back on the bench edge, one foot flat, the other knee lifted', 'Hold one dumbbell on the hip of the working leg', 'Push through the heel and squeeze that glute for 1 s at the top', 'Ribs down — do not arch your low back to get higher'],
+    caps: ['One foot down, hips low', 'Drive hips up, squeeze'],
+    split: ['sl_hip_thrust_l', 'sl_hip_thrust_r'], splitHow: ' (left leg, then right leg)' },
   assisted_pullup: { name: 'Assisted pull-up', zh: '辅助引体向上', w: 'assist', start: 70, goal: 30,
     uses: 'Precor assisted chin/dip machine (kneel on the pad)',
     cues: ['Kneel on the pad, hands on the angled handles', 'Start hanging with arms straight, shoulders pulled down', 'Pull your chest toward the handles, elbows down to your ribs', 'Lower in 3 s. Less assistance = harder'],
@@ -602,11 +613,11 @@ const WU_UPPER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 10 band pull-a
 const DAYS = [
   { key: 'mon', tab: 'Mon', name: 'Monday · Glutes & hamstrings', focus: 'Hip-driven glute work, no deep squats', first: WU_LOWER, blocks: [
     { rest: 75, items: [['hip_thrust', 3, '10'], ['cable_pulldown_1arm', 3, '10 / side']] },
-    { rest: 60, items: [['db_rdl', 3, '10'], ['chest_press', 3, '10']] },
+    { rest: 60, items: [['pull_through', 3, '12'], ['chest_press', 3, '10']] },
     { rest: 45, items: [['leg_curl', 3, '12'], ['cable_chop', 3, '10 / side']] }] },
   { key: 'tue', tab: 'Tue', name: 'Tuesday · Back lines & abs', focus: 'Lats, rear shoulders, posture', first: WU_UPPER, blocks: [
     { rest: 60, items: [['assisted_pullup', 3, '8'], ['cable_kickback', 3, '12 / side']] },
-    { rest: 60, items: [['seated_row', 3, '12'], ['pull_through', 3, '12']] },
+    { rest: 60, items: [['seated_row', 3, '12'], ['sl_hip_thrust', 3, '10 / leg']] },
     { rest: 45, items: [['rear_delt', 3, '15'], ['kb_march', 3, '10 / side']] }] },
   { key: 'wed', tab: 'Wed', name: 'Wednesday · Knee-friendly legs & core', focus: 'Legs without heavy squats', first: WU_LOWER, blocks: [
     { rest: 60, items: [['pull_through', 3, '12'], ['db_row', 3, '10 / side']] },
@@ -642,6 +653,12 @@ EX.pallof_l = { ...EX.pallof, retired: true, statsName: 'Pallof press — left (
 EX.pallof_r = { ...EX.pallof, retired: true, statsName: 'Pallof press — right (old split)' };
 EX.goblet_squat.retired = true; EX.goblet_squat.statsName = EX.goblet_squat.name + ' (removed from plan)';
 EX.ball_curl.retired = true; EX.ball_curl.statsName = EX.ball_curl.name + ' (removed from plan)';
+EX.db_rdl.retired = true; EX.db_rdl.statsName = EX.db_rdl.name + ' (removed from plan)';
+[['cable_pulldown_1arm', 'Left arm 左手', 'Right arm 右手', '左手', '右手'], ['cable_chop', 'Left side 左侧（塔在你左边）', 'Right side 右侧（塔在你右边）', '左侧', '右侧'],
+ ['cable_lift', 'Left side 左侧（塔在你左边）', 'Right side 右侧（塔在你右边）', '左侧', '右侧'], ['sl_hip_thrust', 'Left leg 左腿（左脚踩地）', 'Right leg 右腿（右脚踩地）', '左腿', '右腿']].forEach(([id, L, R, zl, zr]) => {
+  EX[id + '_l'] = { ...EX[id], name: EX[id].name + ' — left', zh: EX[id].zh + ' · ' + zl, side: L, legacyFrom: id, split: null, statsName: null };
+  EX[id + '_r'] = { ...EX[id], name: EX[id].name + ' — right', zh: EX[id].zh + ' · ' + zr, side: R, legacyFrom: id, split: null, statsName: null };
+});
 const ATT_NAMES = { rope: ['Rope', '绳索（两头有疙瘩的三头绳）'], bar: ['Straight bar', '直杆'], vbar: ['V-bar', 'V 形杆（三角拉手）'], dhandle: ['D-handle (one hand)', '单手 D 形拉手'], ankle: ['Ankle strap', '脚踝绑带'] };
 const PULLEY_NAMES = { top: ['Top', '滑轮调到最高'], face: ['Face height', '滑轮调到脸的高度'], chest: ['Chest height', '滑轮调到胸口高度'], bottom: ['Bottom', '滑轮调到最低'] };
 const BODY_GOAL_KG = 52;
