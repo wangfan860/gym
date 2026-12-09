@@ -523,8 +523,7 @@ const EX = {
     cues: ['Half-kneel side-on to the tower; the knee nearest the tower is down', 'Start with the rope low by your tower-side hip', 'Lift it diagonally up across your body, past the opposite shoulder', 'Ribs down, hips square; the low back does not twist or arch'],
     caps: ['Rope low by hip', 'Lift up across body'], split: ['cable_lift_l', 'cable_lift_r'], splitHow: ' (tower on your left, then on your right)', statsName: 'Half-kneeling cable lift (before L/R split)' },
   kb_march: { name: 'Kettlebell front-rack march', zh: '单手壶铃前架高抬腿', w: 'kb', unit: 'steps', start: 17.6, goal: 35.3,
-    startTxt: '8 kg bell', goalTxt: '16 kg bell',
-    uses: 'One competition kettlebell',
+    uses: 'One competition kettlebell (bells are labelled in kg: 8 kg = 17.6 lb, 12 kg = 26.5 lb, 16 kg = 35.3 lb)',
     cues: ['Hold the bell at your shoulder, elbow tucked to your ribs, wrist straight', 'Stand tall, shoulders level and down — do not lean away from the bell', 'Slowly lift one knee to hip height, pause 1 s, then the other', 'Count steps per side; switch the bell to the other hand halfway'],
     caps: ['Bell at shoulder, stand tall', 'Knee up, stay level'] },
   shoulder_press: { name: 'Machine shoulder press', zh: '坐姿器械推肩', w: 'lb', start: 15, goal: 35,
@@ -755,7 +754,7 @@ const BODY_GOAL_KG = 52;
     if (ex.barMin && v < ex.barMin) return `${n1(v)} lb (1 dumbbell)`;
     if (ex.barMin && v === ex.barMin) return `${n1(v)} lb (empty bar)`;
     if (ex.w === 'db2') return `2 × ${n1(v / 2)} lb`;
-    if (ex.w === 'kb') return `${kg(v)} kg (${n1(v)} lb)`;
+    if (ex.w === 'kb') return `${n1(v)} lb (${kg(v)} kg bell)`;
     if (ex.w === 'assist') return `${n1(v)} lb assist`;
     return `${n1(v)} lb`;
   }
@@ -798,7 +797,7 @@ const BODY_GOAL_KG = 52;
       case 'none': return [txt, 'no weight to choose'];
       case 'db2': return [`2 × ${n1(v / 2)} lb`, `2 × ${kg(v / 2)} kg · log “2 x ${n1(v / 2)}”`];
       case 'assist': return [`${n1(v)} lb assist`, `${kg(v)} kg · ${which === 'goal' ? 'lower = stronger' : 'on the pin'}`];
-      case 'kb': return [`${kg(v)} kg bell`, `= ${n1(v)} lb${which === 'start' ? ' · pink is usually 8 kg, check the number' : ''}`];
+      case 'kb': return [`${n1(v)} lb`, `the ${kg(v)} kg bell — kettlebells are labelled in kg`];
       default: return [`${n1(v)} lb`, `${kg(v)} kg${txt ? ' · ' + txt : ''}`];
     }
   }
@@ -864,7 +863,7 @@ const BODY_GOAL_KG = 52;
   }
   function logHTML(id, sets, reps, title) {
     const ex = EX[id];
-    const wLabel = ex.w === 'assist' ? 'Assistance (lb) — lower is better' : ex.w === 'db2' ? 'Dumbbells (pair, lb)' : ex.w === 'kb' ? 'Kettlebell' : 'Weight (lb)';
+    const wLabel = ex.w === 'assist' ? 'Assistance (lb) — lower is better' : ex.w === 'db2' ? 'Dumbbells (pair, lb)' : ex.w === 'kb' ? 'Kettlebell (lb)' : 'Weight (lb)';
     const setLbl = ex.unit === 'sec' ? 'sec' : ex.unit === 'steps' ? 'steps' : 'reps';
     let setsH = ''; for (let k = 0; k < sets; k++) setsH += `<label class="fld">Set ${k + 1} ${setLbl}<select data-k="r${k}"></select></label>`;
     return `<div class="log logu" data-ex="${id}" data-sets="${sets}" data-reps="${esc(reps)}">
