@@ -110,6 +110,7 @@ details.hist>summary{min-height:44px;display:flex;align-items:center;cursor:poin
 .stats h2{margin:14px 2px 2px;font-size:22px}
 .stats .card h4{display:block}
 textarea{width:100%;min-height:110px;font:13px/1.3 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.card.warm{background:var(--card);border-left:5px solid var(--accent);margin-top:10px}
 .card.done{background:var(--donebg);border-color:var(--doneline)}
 .card.todo{background:var(--todobg);border-color:var(--todoline)}
 footer.setup{margin-top:28px;padding-top:10px;border-top:1px solid var(--line)}footer.setup h3{margin:0 2px 6px;font-size:16px;color:var(--muted)}
@@ -254,6 +255,13 @@ const DRAW = (() => {
     const b = E.floor() + E.bench(4, 52, 90);
     const s = fig({ sh: [50, 86], hip: [80, 112], tilt: 30, leg: { an: [118, 128], bend: -1 }, leg2: { kn: [96, 86], an: [122, 92], fa: -60 }, arm: { hand: [80, 104], bend: -1 } }) + E.db(80, 103) + arrow([104, 112, 110, 96, 104, 80]);
     const e = fig({ sh: [50, 86], hip: [88, 86], tilt: 20, leg: { an: [118, 128], bend: -1 }, leg2: { kn: [106, 62], an: [130, 70], fa: -60 }, arm: { hand: [86, 80], bend: -1 } }) + E.db(87, 79);
+    return [b + s, b + e];
+  };
+  X.hip_flexor_stretch = () => {
+    const b = E.floor();
+    const s = fig({ hip: [76, 82], sh: [77, 46], leg2: { an: [102, 128], bend: -1 }, leg: { kn: [60, 107], an: [46, 126], fa: 25 }, arm: { hand: [80, 84], bend: 1 }, arm2: { hand: [74, 84], bend: 1 } }) +
+      arrow([62, 104, 70, 116, 84, 106]);
+    const e = fig({ hip: [82, 88], sh: [80, 52], tilt: -4, leg2: { an: [102, 128], bend: -1 }, leg: { kn: [63, 111], an: [46, 126], fa: 25 }, arm: { hand: [90, 16], bend: -1 }, arm2: { hand: [80, 90], bend: 1 } });
     return [b + s, b + e];
   };
   X.db_rdl = () => {
@@ -575,7 +583,7 @@ const EX = {
     caps: ['Knee & hand on bench', 'Pull to hip pocket'] },
   step_up: { name: 'Dumbbell step-up (low step)', zh: '哑铃踏步（低台）', w: 'db2', start: 20, goal: 50,
     uses: 'A pair of dumbbells + the blue aerobic step with 1–2 risers (low: about shin height)',
-    cues: ['Whole foot on the step', 'Lean forward a little and push through the heel', 'Do not push off the back foot', 'Keep the step low. Any knee pain → swap for cable pull-through'],
+    cues: ['Whole foot on the step', 'Lean forward a little and push through the heel', 'Do not push off the back foot', 'Keep the step low. Any knee pain → swap for cable kickback'],
     caps: ['One foot on low step', 'Push through heel, stand'] },
   side_plank: { name: 'Side plank', zh: '侧平板', w: 'none', unit: 'sec', startTxt: '20–30 s / side', goalTxt: '60 s / side', goalReps: 60,
     uses: 'A mat',
@@ -614,28 +622,31 @@ const EX = {
 };
 const USES_ZH = {"hip_thrust": "平凳 + 一个哑铃放在髋上（45 lb 以下）；到 45 lb 起用奥林匹克杠铃（空杆 45 lb）加片，杠铃下垫自己的毛巾或杠铃护垫", "leg_curl": "Precor 坐姿腿弯举（#52 号器械）", "cable_pulldown_1arm": "Precor FTS Glide 绳索塔：最高滑轮 + 单手 D 形拉手；膝盖下垫自己的毛巾", "pallof": "FTS Glide 绳索塔：滑轮调到胸口高度 + 单手 D 形拉手（双手一起握）", "cable_chop": "FTS Glide 绳索塔：最高滑轮 + 绳索；膝盖下垫自己的毛巾", "cable_lift": "FTS Glide 绳索塔：最低滑轮 + 绳索；膝盖下垫自己的毛巾", "kb_march": "一个比赛壶铃（壶铃上标的是 kg：8 kg = 17.6 lb，12 kg = 26.5 lb，16 kg = 35.3 lb）", "shoulder_press": "Precor 坐姿推肩（#42 号器械）", "cable_curl": "FTS Glide 绳索塔：最低滑轮 + 短直杆", "sl_hip_thrust": "平凳 + 一个哑铃（可以垫自己的毛巾）", "assisted_pullup": "Precor 辅助引体/臂屈伸器械（跪在垫板上）", "cable_kickback": "FTS Glide 绳索塔：最低滑轮 + 脚踝绑带", "seated_row": "Precor 坐姿划船（#53 号器械）", "rear_delt": "Precor 反向飞鸟/夹胸器械（#46 号器械），面朝靠垫坐", "db_row": "一个哑铃 + 平凳", "step_up": "一对哑铃 + 蓝色有氧踏板加 1–2 层垫高（低台，大约小腿高）", "cable_abduction": "FTS Glide 绳索塔：最低滑轮 + 脚踝绑带", "chest_press": "Precor 坐姿推胸（#44 号器械）", "face_pull": "FTS Glide 绳索塔：滑轮调到脸的高度 + 绳索", "pull_through": "FTS Glide 绳索塔：最低滑轮 + 绳索", "pushdown": "FTS Glide 绳索塔：最高滑轮 + 绳索"};
 for (const k in USES_ZH) EX[k].usesZh = USES_ZH[k];
-const CUES_ZH = {"hip_thrust": ["上背靠在凳子边上，双脚踩地，顶起时小腿垂直", "收下巴，肋骨往下收", "脚跟发力往上顶，顶端夹臀 1 秒", "不要靠塌腰把髋顶得更高"], "leg_curl": ["膝盖对准器械的转轴", "大腿压垫贴紧大腿", "脚跟往下往后勾，停 1 秒，3 秒放回", "臀部始终坐在座位上"], "cable_pulldown_1arm": ["单膝跪地，练哪只手就跪哪侧的膝盖", "开始时手臂伸直，让肩膀往上拉伸", "把肘往下拉向后裤兜", "肩膀远离耳朵——练的是背阔肌，不是斜方肌"], "pallof": ["侧对绳索塔站，双脚与髋同宽，双手一起握住拉手", "拉手放在胸骨前，向正前方推出", "停 2 秒，别让绳索把身体拉转", "推出时呼气，肋骨往下收", "做完一侧转身，让塔在另一边再做一遍"], "cable_chop": ["半跪侧对绳索塔，靠近塔那侧的膝盖着地", "双手握绳在靠塔一侧的肩旁，手臂伸长", "斜着往下拉过身体，到对侧髋部", "髋和腰保持不动、朝正前——只转肩和手臂"], "cable_lift": ["半跪侧对绳索塔，靠近塔那侧的膝盖着地", "开始时绳索在靠塔一侧的髋旁", "斜着往上拉过身体，越过对侧肩膀", "肋骨收住，髋朝正前，腰不扭也不塌"], "kb_march": ["壶铃托在肩前，肘贴肋骨，手腕伸直", "站直，两肩一样高、往下沉——身体别往另一侧歪", "慢慢抬一侧膝到髋的高度，停 1 秒，再换另一侧", "每侧数步数，做到一半换手拿壶铃"], "shoulder_press": ["调座椅，让把手起始在肩膀高度", "背和头贴靠垫，肋骨收住，不塌腰", "往上推到手臂接近伸直", "肩膀下沉远离耳朵，3 秒放下"], "cable_curl": ["面朝绳索塔站，往后退一小步", "肘贴住身体两侧", "把杆弯举到胸前，掌心朝上", "3 秒慢慢放下，身体不要晃"], "sl_hip_thrust": ["上背靠凳边，一只脚踩地，另一侧膝盖抬起", "哑铃放在发力腿一侧的髋上扶住", "脚跟发力往上顶，夹臀 1 秒", "肋骨收住——不要靠塌腰顶高"], "assisted_pullup": ["跪在垫板上，双手握斜把手", "开始时手臂伸直，肩膀往下沉", "把胸口拉向把手，肘往下收到肋骨", "3 秒放下。辅助越少越难"], "cable_kickback": ["扶住器械，身体稍微前倾", "脚跟往后往上踢，膝盖接近伸直", "夹紧臀部，不甩腿、不塌腰", "慢慢收回"], "seated_row": ["胸口贴住靠垫，调座椅让把手在胸口高度", "肘往后拉过肋骨", "肩膀下沉——不要耸肩", "停 1 秒，慢慢放回"], "rear_delt": ["面朝靠垫坐，把手在肩膀高度", "肘微弯，双臂向两侧打开", "想着\"肩膀往后往下\"，不要往上耸", "轻重量，慢动作"], "db_row": ["一侧膝盖和手撑在凳上，背平", "把哑铃拉向后裤兜，不是拉向腋下", "肘贴近身体", "慢慢放下到完全伸展"], "step_up": ["整只脚踩在踏板上", "身体稍微前倾，脚跟发力", "不要用后脚蹬地借力", "踏板保持低；膝盖疼就换成绳索髋伸"], "cable_abduction": ["侧对绳索塔站，绑带绑在外侧脚踝", "扶住器械，站直", "腿向外侧扫开，脚尖朝前", "慢慢收回，身体不要歪"], "chest_press": ["调座椅，让把手在胸口中间高度", "背和肩胛骨贴住靠垫", "往前推，快伸直时停住，不锁肘", "用 3 秒收回"], "face_pull": ["拇指朝向自己，手臂伸直", "把绳拉向耳朵两侧，肘向外张开", "肩膀下沉——感觉发力在两块肩胛骨之间", "轻重量，慢动作"], "pull_through": ["背对绳索塔，绳从两腿之间穿过，往前走 2 步", "髋往后坐，背平，膝盖微弯", "髋往前顶，夹紧臀部", "手臂只是\"挂钩\"，别用手臂拉"], "pushdown": ["肘贴住身体两侧", "往下压，到底时把绳往两边分开", "只有小臂在动", "慢慢放回"]};
+const CUES_ZH = {"hip_thrust": ["上背靠在凳子边上，双脚踩地，顶起时小腿垂直", "收下巴，肋骨往下收", "脚跟发力往上顶，顶端夹臀 1 秒", "不要靠塌腰把髋顶得更高"], "leg_curl": ["膝盖对准器械的转轴", "大腿压垫贴紧大腿", "脚跟往下往后勾，停 1 秒，3 秒放回", "臀部始终坐在座位上"], "cable_pulldown_1arm": ["单膝跪地，练哪只手就跪哪侧的膝盖", "开始时手臂伸直，让肩膀往上拉伸", "把肘往下拉向后裤兜", "肩膀远离耳朵——练的是背阔肌，不是斜方肌"], "pallof": ["侧对绳索塔站，双脚与髋同宽，双手一起握住拉手", "拉手放在胸骨前，向正前方推出", "停 2 秒，别让绳索把身体拉转", "推出时呼气，肋骨往下收", "做完一侧转身，让塔在另一边再做一遍"], "cable_chop": ["半跪侧对绳索塔，靠近塔那侧的膝盖着地", "双手握绳在靠塔一侧的肩旁，手臂伸长", "斜着往下拉过身体，到对侧髋部", "髋和腰保持不动、朝正前——只转肩和手臂"], "cable_lift": ["半跪侧对绳索塔，靠近塔那侧的膝盖着地", "开始时绳索在靠塔一侧的髋旁", "斜着往上拉过身体，越过对侧肩膀", "肋骨收住，髋朝正前，腰不扭也不塌"], "kb_march": ["壶铃托在肩前，肘贴肋骨，手腕伸直", "站直，两肩一样高、往下沉——身体别往另一侧歪", "慢慢抬一侧膝到髋的高度，停 1 秒，再换另一侧", "每侧数步数，做到一半换手拿壶铃"], "shoulder_press": ["调座椅，让把手起始在肩膀高度", "背和头贴靠垫，肋骨收住，不塌腰", "往上推到手臂接近伸直", "肩膀下沉远离耳朵，3 秒放下"], "cable_curl": ["面朝绳索塔站，往后退一小步", "肘贴住身体两侧", "把杆弯举到胸前，掌心朝上", "3 秒慢慢放下，身体不要晃"], "sl_hip_thrust": ["上背靠凳边，一只脚踩地，另一侧膝盖抬起", "哑铃放在发力腿一侧的髋上扶住", "脚跟发力往上顶，夹臀 1 秒", "肋骨收住——不要靠塌腰顶高"], "assisted_pullup": ["跪在垫板上，双手握斜把手", "开始时手臂伸直，肩膀往下沉", "把胸口拉向把手，肘往下收到肋骨", "3 秒放下。辅助越少越难"], "cable_kickback": ["扶住器械，身体稍微前倾", "脚跟往后往上踢，膝盖接近伸直", "夹紧臀部，不甩腿、不塌腰", "慢慢收回"], "seated_row": ["胸口贴住靠垫，调座椅让把手在胸口高度", "肘往后拉过肋骨", "肩膀下沉——不要耸肩", "停 1 秒，慢慢放回"], "rear_delt": ["面朝靠垫坐，把手在肩膀高度", "肘微弯，双臂向两侧打开", "想着\"肩膀往后往下\"，不要往上耸", "轻重量，慢动作"], "db_row": ["一侧膝盖和手撑在凳上，背平", "把哑铃拉向后裤兜，不是拉向腋下", "肘贴近身体", "慢慢放下到完全伸展"], "step_up": ["整只脚踩在踏板上", "身体稍微前倾，脚跟发力", "不要用后脚蹬地借力", "踏板保持低；膝盖疼就换成单腿绳索后踢腿"], "cable_abduction": ["侧对绳索塔站，绑带绑在外侧脚踝", "扶住器械，站直", "腿向外侧扫开，脚尖朝前", "慢慢收回，身体不要歪"], "chest_press": ["调座椅，让把手在胸口中间高度", "背和肩胛骨贴住靠垫", "往前推，快伸直时停住，不锁肘", "用 3 秒收回"], "face_pull": ["拇指朝向自己，手臂伸直", "把绳拉向耳朵两侧，肘向外张开", "肩膀下沉——感觉发力在两块肩胛骨之间", "轻重量，慢动作"], "pull_through": ["背对绳索塔，绳从两腿之间穿过，往前走 2 步", "髋往后坐，背平，膝盖微弯", "髋往前顶，夹紧臀部", "手臂只是\"挂钩\"，别用手臂拉"], "pushdown": ["肘贴住身体两侧", "往下压，到底时把绳往两边分开", "只有小臂在动", "慢慢放回"]};
 for (const k in CUES_ZH) EX[k].cuesZh = CUES_ZH[k];
-const WU_LOWER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 2 × 10 light cable pull-throughs (about half your working weight) to wake up the glutes — standing, no mat';
+const WU_LOWER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 10 light cable kickbacks each leg (about half your working weight), then the standing hip-flexor stretch below — all standing, no mat';
+const WARM_STRETCH = { id: 'hip_flexor_stretch', name: '站姿髋屈肌拉伸', en: 'Standing hip-flexor stretch', dose: '每侧 30 秒 × 2',
+  caps: ['前后分腿站，身体直立', '夹臀、骨盆往下卷'],
+  cues: ['前后分腿站，后脚脚跟抬起，可以扶腰或扶器械', '后腿那侧臀部夹紧，把骨盆往下卷（尾骨往前收）', '身体保持直立，不要往前弯腰，也不要塌腰', '感觉后腿大腿前侧到腹股沟在拉伸，保持 30 秒后换腿，每侧 2 次', '想加强一点：把后腿同侧的手臂举过头'] };
 const WU_UPPER = 'Incline walk 3.0 mph · 12–15% · 6 min, then 10 band pull-aparts + 10 arm circles each way';
 const DAYS = [
-  { key: 'mon', tab: 'Mon', name: 'Monday · Glutes & hamstrings', focus: 'Hip-driven glute work, no deep squats', first: WU_LOWER, blocks: [
+  { key: 'mon', warm: WARM_STRETCH, tab: 'Mon', name: 'Monday · Glutes & hamstrings', focus: 'Hip-driven glute work, no deep squats', first: WU_LOWER, blocks: [
     { rest: 75, items: [['hip_thrust', 3, '10'], ['cable_pulldown_1arm', 3, '10 / side']] },
-    { rest: 60, items: [['pull_through', 3, '12'], ['chest_press', 3, '10']] },
+    { rest: 60, items: [['cable_kickback', 3, '12 / side'], ['chest_press', 3, '10']] },
     { rest: 45, items: [['leg_curl', 3, '12'], ['cable_chop', 3, '10 / side']] }] },
   { key: 'tue', tab: 'Tue', name: 'Tuesday · Back lines & abs', focus: 'Lats, rear shoulders, posture', first: WU_UPPER, blocks: [
-    { rest: 60, items: [['assisted_pullup', 3, '8'], ['cable_kickback', 3, '12 / side']] },
+    { rest: 60, items: [['assisted_pullup', 3, '8'], ['cable_abduction', 3, '12 / side']] },
     { rest: 60, items: [['seated_row', 3, '12'], ['sl_hip_thrust', 3, '10 / leg']] },
     { rest: 45, items: [['rear_delt', 3, '15'], ['kb_march', 3, '10 / side']] }] },
-  { key: 'wed', tab: 'Wed', name: 'Wednesday · Knee-friendly legs & core', focus: 'Legs without heavy squats', first: WU_LOWER, blocks: [
-    { rest: 60, items: [['pull_through', 3, '12'], ['db_row', 3, '10 / side']] },
+  { key: 'wed', warm: WARM_STRETCH, tab: 'Wed', name: 'Wednesday · Knee-friendly legs & core', focus: 'Legs without heavy squats', first: WU_LOWER, blocks: [
+    { rest: 60, items: [['cable_kickback', 3, '12 / side'], ['db_row', 3, '10 / side']] },
     { rest: 45, items: [['step_up', 3, '10 / leg'], ['kb_march', 3, '10 / side']] },
     { rest: 45, items: [['cable_abduction', 3, '12 / side'], ['cable_lift', 3, '10 / side']] }] },
   { key: 'thu', tab: 'Thu', name: 'Thursday · Upper body shape', focus: 'More back than front, light arms', first: WU_UPPER, blocks: [
     { rest: 60, items: [['chest_press', 3, '10'], ['assisted_pullup', 3, '8']] },
     { rest: 60, items: [['face_pull', 3, '15'], ['shoulder_press', 3, '10']] },
     { rest: 45, items: [['pushdown', 3, '12'], ['cable_chop', 3, '10 / side']] }] },
-  { key: 'fri', tab: 'Fri', name: 'Friday · Glutes & back', focus: 'Second big glute day of the week', first: WU_LOWER, blocks: [
+  { key: 'fri', warm: WARM_STRETCH, tab: 'Fri', name: 'Friday · Glutes & back', focus: 'Second big glute day of the week', first: WU_LOWER, blocks: [
     { rest: 60, items: [['hip_thrust', 3, '12'], ['seated_row', 3, '12']] },
     { rest: 60, items: [['leg_curl', 3, '12'], ['cable_pulldown_1arm', 3, '10 / side']] },
     { rest: 45, items: [['cable_abduction', 3, '15 / side'], ['pallof', 3, '10 / side']] }] },
@@ -661,6 +672,7 @@ EX.pallof_l = { ...EX.pallof, retired: true, statsName: 'Pallof press — left (
 EX.pallof_r = { ...EX.pallof, retired: true, statsName: 'Pallof press — right (old split)' };
 EX.goblet_squat.retired = true; EX.goblet_squat.statsName = EX.goblet_squat.name + ' (removed from plan)';
 EX.ball_curl.retired = true; EX.ball_curl.statsName = EX.ball_curl.name + ' (removed from plan)';
+EX.pull_through.retired = true; EX.pull_through.statsName = EX.pull_through.name + ' (removed from plan)';
 EX.db_rdl.retired = true; EX.db_rdl.statsName = EX.db_rdl.name + ' (removed from plan)';
 [['cable_pulldown_1arm', 'Left arm 左手', 'Right arm 右手', '左手', '右手'], ['cable_chop', 'Left side 左侧（塔在你左边）', 'Right side 右侧（塔在你右边）', '左侧', '右侧'],
  ['cable_lift', 'Left side 左侧（塔在你左边）', 'Right side 右侧（塔在你右边）', '左侧', '右侧'], ['sl_hip_thrust', 'Left leg 左腿（左脚踩地）', 'Right leg 右腿（右脚踩地）', '左腿', '右腿']].forEach(([id, L, R, zl, zr]) => {
@@ -908,6 +920,7 @@ const BODY_GOAL_KG = 52;
     DAYS.forEach((d, di) => {
       h += `<section class="panel" data-panel="${di}"><div class="dayhead"><h2>${esc(d.name)}</h2><div class="focus">${esc(d.focus)}</div>
         <div class="first"><b>First:</b> ${esc(d.first)}</div>
+        ${d.warm ? (() => { const w = d.warm, [w1, w2] = DRAW.panels(w.id); return `<div class="card warm" id="w-${d.key}"><div><span class="tag">热身</span><h4>${esc(w.name)}</h4><span class="zh">${esc(w.en)}</span></div><div class="sr" style="font-size:17px">${esc(w.dose)}</div><div class="pics"><figure>${w1}<figcaption><b>开始：</b>${esc(w.caps[0])}</figcaption></figure><figure>${w2}<figcaption><b>保持：</b>${esc(w.caps[1])}</figcaption></figure></div><ul class="cues">${w.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`; })() : ''}
         ${d.optional ? '<div class="optbadge">Optional 可选加练</div>' : ''}
         <div class="restnote">${esc(d.note || 'About 38 min total. Spare minutes? Finish with more incline walking.')}</div></div>`;
       d.blocks.forEach((b, bi) => {
